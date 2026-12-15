@@ -1,0 +1,80 @@
+McMate 非商业研究许可
+McMate Noncommercial Research License
+
+1.0 · 2026-12-15
+
+中文
+
+1. 范围
+
+“材料”仅指数据卡列明且许可人有权许可的受保护部分，例如原创标注、说明以及具有独创性的选择或编排。许可人由数据卡列明。本许可不授予对单个事实、思想、方法、公有领域内容或他人独立成果的排他权。
+
+2. 非商业使用
+
+在遵守本许可的前提下，许可人就其可授的著作财产权和相关数据库权利（如有），向任何个人或组织授予全球、非独占、免许可费的非商业许可，在相关权利保护期内有效，依第 6 条终止的除外。
+
+你可以复制、提取、整理、修改、翻译、组合、评测和展示材料，用它训练、微调或评测模型，集成到闭源项目，提供免费的非商业服务，以及按第 3 条免费再分发。用途不限于学术研究。无需登记、报告或公开自己的代码、数据、修改、权重或成果。
+
+3. 分享副本
+
+免费非商业分发原版、修改版或包含受保护材料的产品时，随附本许可，保留来源和必要的权利声明。如有修改，简要注明即可。可以在随附文档中一次完成，无须逐条标注，法律或适用的第三方条款另有要求的除外。
+
+接收者直接依本许可取得原材料的权利。不得代许可人扩大授权或限制这些权利。你的独立新增部分可以使用自己的条款。只提供远程功能而不交付材料副本时，无须按本条交付材料、模型或源码。
+
+4. 商业使用须另获许可
+
+非商业使用指不以获取直接或间接商业利益或报酬为目的，也不属于商业产品、服务或业务活动的一部分。按实际用途判断，个人身份、免费入口或研究名义本身不能决定用途。
+
+在依赖本许可所涉权利时，销售、付费下载、捆绑收费、广告或其他创收、商业研发与运营、客户有偿交付、收费托管和对外收费服务（含推理、API 和代运行），均须事先另获许可人书面授权。要求使用者付费即使仅为回收成本也适用。为自己的非商业项目购买通用算力本身不属于向他人收费。
+
+由非商业转为上述用途前，应先取得授权或停止依赖相应材料。商业许可申请入口见 README.md 的“商业许可”。公开讨论、申请或沉默本身不构成授权。
+
+5. 模型、第三方与法定权利
+
+许可人不要求你回授独立成果。使用材料训练或微调，不会自动使所得权重、输出或应用受本许可约束，也不证明权重具有版权或可自由商用。是否存在版权、权利归属及是否含受保护的材料，须根据具体事实和适用法律判断。成果中仍含受本许可保护的部分时，本许可只约束其中相应部分。为商业目的使用材料训练或推理的行为本身仍适用第 4 条。
+
+第三方材料和平台另有的有效授权及条款在各自范围内适用。本许可不改变上游许可，不另授游戏素材、底座、商业应用与 Mod 及其源码、商标、专利或其他第三方权利。你独立取得的权利、法定例外及依法无须许可的使用不受限制。适用的强制性法律优先。
+
+6. 终止与责任
+
+重大违约时，许可人可通知违约方终止许可。对可补正的声明遗漏或错误，收到通知后 30 日内补正的，不因此终止。未经授权的商业使用须立即停止。终止不影响其他持续合规接收者的直接许可。
+
+材料按现状提供。在法律允许的范围内，许可人不保证准确性、适用性或不侵权。任何依法不得排除或限制的责任均予保留。
+
+English
+
+1. Scope
+
+“Material” covers only the protected parts identified in the data card that the named Licensor has authority to license. Examples include original annotations, documentation and original selection or arrangement. This license grants no exclusive rights over individual facts, ideas, methods, public domain content or others’ independent work.
+
+2. Noncommercial use
+
+Subject to these terms, the Licensor grants any individual or organization a worldwide, nonexclusive, royalty-free license for noncommercial purposes under the economic copyrights and any related database rights the Licensor can grant. It lasts for the term of those rights unless terminated under Section 6.
+
+You may copy, extract, organize, modify, translate, combine, evaluate and display the Material, use it to train, fine-tune or evaluate models, integrate it into closed-source projects, provide free noncommercial services and redistribute it free of charge under Section 3. Use extends beyond academic research. No registration, reporting or disclosure of your code, data, changes, weights or results is required.
+
+3. Sharing copies
+
+When distributing the original, modifications or products containing protected Material free of charge for noncommercial purposes, include this license, retain source attribution and required rights notices, and briefly identify any changes. One accompanying notice is sufficient without per-record attribution unless applicable law or third-party terms require otherwise.
+
+Recipients receive rights in the original Material directly under this license. You may neither expand those rights on the Licensor’s behalf nor restrict them. You may choose your own terms for independent additions. Providing remote functionality without supplying copies does not require delivery of the Material, model or source code under this section.
+
+4. Commercial use requires separate permission
+
+Noncommercial use seeks no direct or indirect commercial advantage or compensation and forms no part of a commercial product, service or business activity. Actual purpose determines the outcome. Individual status, free access or a research label alone does not decide it.
+
+To the extent you rely on the rights covered here, sales, paid downloads, paid bundles, advertising or other monetization, commercial development and operations, paid client deliverables, paid hosting and paid services for others, including inference, APIs and managed execution, require the Licensor’s separate prior written permission. This includes mandatory charges solely to recover costs. Purchasing general computing resources for your own noncommercial project is not itself charging others.
+
+Before switching to such uses, obtain permission or stop relying on the relevant Material. See “商业许可” in README.md for inquiries. Public discussion, an application or silence alone does not grant permission.
+
+5. Models, third parties and statutory rights
+
+No grant back of independent results is required. Training or fine-tuning on the Material does not automatically bind resulting weights, outputs or applications to this license or establish copyright in the weights or clearance for commercial use. Copyright protection, ownership and inclusion of protected Material depend on the facts and applicable law. This license continues to govern only any protected Material retained in the results. Commercial training or inference using the Material itself remains subject to Section 4.
+
+Separate valid third-party and platform grants and terms apply within their respective scopes. This license leaves upstream licenses intact and grants no additional rights to game assets, base models, the commercial application and mod or their source code, trademarks, patents or other third-party rights. Independently acquired rights, statutory exceptions and uses lawful without permission remain unaffected. Mandatory law prevails.
+
+6. Termination and responsibility
+
+The Licensor may terminate the license of a party in material breach by notice. Correcting a curable omission or error in notices within 30 days of receiving notice prevents termination on that ground. Unauthorized commercial use must stop immediately. Other recipients who remain compliant keep their direct licenses.
+
+The Material is provided as is. To the extent permitted by law, the Licensor does not warrant accuracy, fitness or noninfringement. All liability that cannot lawfully be excluded or limited is preserved.
