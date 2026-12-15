@@ -6,6 +6,12 @@
 
 [English](README.en.md) · [数据卡](DATA_CARD.md) · [许可全文](LICENSE) · [GitHub](https://github.com/wxen/McMate-Research) · [Gitee](https://gitee.com/fruit-whisperer/mcmate-research)
 
+## v0.3.0　几何感知与反事实对照
+
+[几何实验](geometry/README.md)新增 864 对题目。只改动一个对象的几何信息，要求算法对同一对中的两个场景都判断正确。配套的[八视图评估](geometry/ray_equiv/README.md)和[线性读出复现](geometry/linear/README.md)可以检验原样高分是否依赖绝对尺度或遮挡位置。
+
+在仓库根目录运行 `python -I -B -S -X utf8 geometry/check.py --full`。需要 Python 3.11 或更新版本，仅用标准库。测试在本地重建和核验数据。额外的 432 组位置对照只用于错误诊断。
+
 ## 四选一的训练与独立评测
 
 训练题给出两种代价。现在把料用完，可能无法完成下一笔承诺。预留太多，也会让这笔任务付出额外成本。每组两行共享菜单，只改变一个条件。可以用这两行检查模型是否根据证据改变选择。

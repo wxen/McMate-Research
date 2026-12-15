@@ -4,6 +4,12 @@ This repository contains a reproducible benchmark for game agents. The first rel
 
 [中文](README.md) · [Data card](DATA_CARD.md) · [License](LICENSE) · [GitHub](https://github.com/wxen/McMate-Research) · [Gitee](https://gitee.com/fruit-whisperer/mcmate-research)
 
+## v0.3.0 · Geometry and paired controls
+
+The [geometry experiment](geometry/README.md) includes 864 synthetic pairs. Each intervention changes one object, and a pair counts only when both observations are classified correctly. Four training shards and two evaluation shards keep their intervention types separate. A second set of 432 four-way controls serves as an exploratory diagnostic.
+
+Run `python -I -B -S -X utf8 geometry/check.py --full` from the repository root with Python 3.11 or later. The standard library is sufficient. The command checks all six shards, tests invariance across eight views and reproduces three linear probes. Providing five precomputed occlusion flags raised held-out pair accuracy from 84 to 226 out of 288. Both probes still missed all 48 joint-occlusion pairs. These results describe synthetic geometry. They do not measure visual recognition in game footage.
+
 ## Training and evaluation
 
 Start with [the course guide](course/README.md). For training, load only `course/train/part-*.jsonl`. There are 8,192 supervised examples in eight shards and a separate set of 1,024 calibration inputs. Each pair changes one condition while keeping the action menu fixed. Exhaustive solvers supply the labels. The [generator](f3_train/README.md) also produces counterexamples and checks overlap under four semantic fingerprints.
