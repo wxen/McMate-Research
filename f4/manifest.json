@@ -1,0 +1,95 @@
+{
+  "arms": 3,
+  "editions": 3,
+  "events": 192,
+  "files": {
+    "DESIGN.md": {
+      "bytes": 8231,
+      "sha256": "585c63211420d69126df32b048ec8185dd5edfa7e35261149f99bfab0d5e6220"
+    },
+    "PREREG.md": {
+      "bytes": 6758,
+      "sha256": "ddf3fef2b3ca1f1017e92cb9f4b1df296fe600a0152e9fca3d3f669594eb689b"
+    },
+    "README.md": {
+      "bytes": 5552,
+      "sha256": "c5a59536707810707f5f4bed0facdcf3d83de50105ccd2a1e3ee18cce9c95837"
+    },
+    "REPORT.md": {
+      "bytes": 4921,
+      "sha256": "e14c53043f6fb39de05f6575e40110f7ca37413b59dd33c88fb52f6b3d95ee24"
+    },
+    "audit.py": {
+      "bytes": 13806,
+      "sha256": "5d3489573b8546f94a9197502be4e6c6a99ea316938fd398e3c589eafc72906e"
+    },
+    "audit/checks.json": {
+      "bytes": 18078,
+      "sha256": "8c35cf778327ed990da114c3ee2de0c662e409f107d71227d839a43d3d4f79db"
+    },
+    "audit/events.jsonl": {
+      "bytes": 585883,
+      "sha256": "726dc3adbaec1ce8c562c04986bf1a4bf02224c42585c55a26690d554b24e704"
+    },
+    "audit/keys.jsonl": {
+      "bytes": 330354,
+      "sha256": "496a00773e79a25a2052600f7233ee0d4bdac25ac9240b6c5414fd5d7eb6fbfb"
+    },
+    "build.py": {
+      "bytes": 4248,
+      "sha256": "0124de841e53c2df2ff250bac4b1110714109ae8f9310674d5bc6a1ada2b250f"
+    },
+    "cards.py": {
+      "bytes": 10894,
+      "sha256": "d31c92c2dffb5f32c1a83d9f12faa18784934ef156892184110eb40f4dc5a6e6"
+    },
+    "f4.py": {
+      "bytes": 2284,
+      "sha256": "9eb0d644cdcf797f034dd9367c10fefa8870e3b7929d11af7a13e6da097fcb03"
+    },
+    "horizon.py": {
+      "bytes": 2008,
+      "sha256": "5c68d6be808bc618aa3da4cb2b46aa1f23e9069822c1e617ca27178fe813d840"
+    },
+    "independent.py": {
+      "bytes": 7994,
+      "sha256": "43f8b037edbd31e5db856110eb70b8bc7ca75014f90d8e843a26207029a47caa"
+    },
+    "public/main.jsonl": {
+      "bytes": 1113996,
+      "sha256": "820bac53e5cc1f97450b5a9b017f4a2adb127f49f3928075c84b6df583a046de"
+    },
+    "public/surface1.jsonl": {
+      "bytes": 1113420,
+      "sha256": "8aa6fc0616c897232f719609cf9d34fb07f00a33edaa483af8222bbec682369b"
+    },
+    "public/surface2.jsonl": {
+      "bytes": 1105932,
+      "sha256": "7204de5f25f81344747b71f91a57142d6a10d903b172b9e4a95e36d2215f3138"
+    },
+    "report.py": {
+      "bytes": 6908,
+      "sha256": "bc43cafab244899a807c5577551134f9ee33575ef2e116dcff8118d5d5ec3b85"
+    },
+    "route.py": {
+      "bytes": 4012,
+      "sha256": "087383a529a1cdb3db2ecbf6dfd53784e1ca242efe027456ef58263dbbffbb4a"
+    },
+    "scenes.py": {
+      "bytes": 8019,
+      "sha256": "322393a61e12e8af7ca7bbab35025d3ec5f0f2e236e29e6429b70bbc73609cff"
+    },
+    "score.py": {
+      "bytes": 10573,
+      "sha256": "c15d353953794c408ae87d13711afc83c5033ed36f398398b7414a710a47e97e"
+    },
+    "test_f4.py": {
+      "bytes": 12411,
+      "sha256": "ca654be661e9df4e3ce3e8ca722e7ac1d8dc9368c348d0bbf923dd2c152f1212"
+    }
+  },
+  "primary": "edition0 C-B paired correctness",
+  "protocol": "F4.1",
+  "requests": 1728,
+  "seed": "r24-f4-graph-01"
+}

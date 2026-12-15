@@ -1,0 +1,189 @@
+{
+  "generation": {
+    "admitted": 9216,
+    "draws": 35315,
+    "equivalent": 3,
+    "invalid_contrast": 20461,
+    "reference_future": 1,
+    "reference_menu": 650,
+    "reference_routes": 475,
+    "rejected_duplicate": 5635,
+    "synthetic_future": 2,
+    "synthetic_menu": 4124,
+    "synthetic_routes": 874
+  },
+  "overlap": {
+    "calibration_reference": {
+      "balance": 0,
+      "future": 0,
+      "menu": 0,
+      "routes": 0
+    },
+    "train_calibration": {
+      "balance": 0,
+      "future": 0,
+      "menu": 0,
+      "routes": 0,
+      "text": 0
+    },
+    "train_reference": {
+      "balance": 0,
+      "future": 0,
+      "menu": 0,
+      "routes": 0
+    }
+  },
+  "protected_digest": "cb8a3766884ac87a7794343b6ad4f5a4c06b51def9a1c265bacb1587f730f36f",
+  "protected_distinct": {
+    "balance": 192,
+    "future": 188,
+    "menu": 84,
+    "routes": 166
+  },
+  "protected_events": 192,
+  "sets": {
+    "calibration": {
+      "by_factor": {
+        "arrival": 128,
+        "branch": 128,
+        "budget": 128,
+        "effort": 128,
+        "finish": 128,
+        "freeze": 128,
+        "order": 128,
+        "posting": 128
+      },
+      "counts": {
+        "approved_exit_fails": 107,
+        "blocked": 512,
+        "branch_route_slots": 115920,
+        "cancel": 128,
+        "changed_followup": 253,
+        "cost": 384,
+        "exit_not_payable": 520,
+        "exit_wins": 128,
+        "expensive_now_better": 256,
+        "first_actions": 8192,
+        "late_shortage": 1022,
+        "myopic_including_ties": 977,
+        "myopic_unique_choice": 2017,
+        "myopic_unique_hit": 960,
+        "pairs": 1024,
+        "permission_limited": 614,
+        "policies": 123283,
+        "rows": 2048,
+        "terminal_stock_positive": 1919,
+        "two_branches": 1172
+      },
+      "distinct": {
+        "balance": 2048,
+        "future": 1024,
+        "menu": 1024,
+        "routes": 2048,
+        "text": 2048
+      },
+      "label_by_side": [
+        {
+          "A": 256,
+          "B": 256,
+          "C": 256,
+          "D": 256
+        },
+        {
+          "A": 256,
+          "B": 256,
+          "C": 256,
+          "D": 256
+        }
+      ],
+      "max_user_bytes": 1513,
+      "overkeep": {
+        "max": 20,
+        "median": 4.0,
+        "min": 1,
+        "n": 1024,
+        "total": 4833
+      },
+      "overspend": {
+        "max": 16,
+        "median": 5.0,
+        "min": 1,
+        "n": 384,
+        "total": 2010
+      },
+      "sha256": "ceb6e291189e0340b172c3260c19ea9e745926b25faf1fdf1623a4f7e397a65a"
+    },
+    "train": {
+      "by_factor": {
+        "arrival": 1024,
+        "branch": 1024,
+        "budget": 1024,
+        "effort": 1024,
+        "finish": 1024,
+        "freeze": 1024,
+        "order": 1024,
+        "posting": 1024
+      },
+      "counts": {
+        "approved_exit_fails": 928,
+        "blocked": 4096,
+        "branch_route_slots": 927072,
+        "cancel": 1024,
+        "changed_followup": 2007,
+        "cost": 3072,
+        "exit_not_payable": 4042,
+        "exit_wins": 1024,
+        "expensive_now_better": 2048,
+        "first_actions": 65536,
+        "late_shortage": 8097,
+        "myopic_including_ties": 7798,
+        "myopic_unique_choice": 16067,
+        "myopic_unique_hit": 7613,
+        "pairs": 8192,
+        "permission_limited": 4584,
+        "policies": 1000156,
+        "rows": 16384,
+        "terminal_stock_positive": 15274,
+        "two_branches": 9368
+      },
+      "distinct": {
+        "balance": 16384,
+        "future": 8192,
+        "menu": 8192,
+        "routes": 16384,
+        "text": 16384
+      },
+      "label_by_side": [
+        {
+          "A": 2048,
+          "B": 2048,
+          "C": 2048,
+          "D": 2048
+        },
+        {
+          "A": 2048,
+          "B": 2048,
+          "C": 2048,
+          "D": 2048
+        }
+      ],
+      "max_user_bytes": 1515,
+      "overkeep": {
+        "max": 26,
+        "median": 4.0,
+        "min": 1,
+        "n": 8192,
+        "total": 37281
+      },
+      "overspend": {
+        "max": 17,
+        "median": 5.0,
+        "min": 1,
+        "n": 3072,
+        "total": 16318
+      },
+      "sha256": "38aa784ca6341bb28fdc5d6993fa59e49eac9be5c2ca13b6394ae8ad54cbf16d"
+    }
+  },
+  "version": "keep-or-use-v1"
+}

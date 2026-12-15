@@ -4,6 +4,12 @@ This repository contains a reproducible benchmark for game agents. The first rel
 
 [中文](README.md) · [Data card](DATA_CARD.md) · [License](LICENSE) · [GitHub](https://github.com/wxen/McMate-Research) · [Gitee](https://gitee.com/fruit-whisperer/mcmate-research)
 
+## Training and evaluation
+
+Start with [the course guide](course/README.md). For training, load only `course/train/part-*.jsonl`. There are 8,192 supervised examples in eight shards and a separate set of 1,024 calibration inputs. Each pair changes one condition while keeping the action menu fixed. Exhaustive solvers supply the labels. The [generator](f3_train/README.md) also produces counterexamples and checks overlap under four semantic fingerprints.
+
+[Resource commitments](f3/README.md) and [route decisions](f4/README.md) each contain 192 distinct events. Three presentations and three surface variants produce 1,728 requests per suite. Keep all nine representations of an event together for inference. Each suite includes a predeclared primary comparison, executable scoring and a second solver. The public answer files are for audit. Disclose any training exposure before reporting scores.
+
 ## Closed resource flows
 
 The six families cover ascent, crafting, fuel allocation, caching, conversion and water collection. There are 24 independent puzzle definitions, each presented under two conditions. The Chinese prompts share the rules, state and available actions. Condition B also shows the immediate item deficits after each option. It does not account for travel or future costs.

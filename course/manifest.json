@@ -1,0 +1,64 @@
+{
+  "splits": {
+    "calibration": {
+      "bytes": 1610815,
+      "parts": [
+        {
+          "file": "course/calibration/part-01.jsonl",
+          "rows": 1024,
+          "sha256": "9c4e1739fabf918027e0155192e57dca3d62dd4f0c20537c91f6d15a9f4e6a46"
+        }
+      ],
+      "rows": 1024,
+      "sha256": "9c4e1739fabf918027e0155192e57dca3d62dd4f0c20537c91f6d15a9f4e6a46"
+    },
+    "train": {
+      "bytes": 13311356,
+      "parts": [
+        {
+          "file": "course/train/part-01.jsonl",
+          "rows": 1024,
+          "sha256": "81aaa2d63a9a6c3345b6124bd5f831e4b8c736f6a65dbaf36d83d942939be32c"
+        },
+        {
+          "file": "course/train/part-02.jsonl",
+          "rows": 1024,
+          "sha256": "72dee821bd7f383f1980612595363644bace2e8a7c50ab7698e6af85fadec982"
+        },
+        {
+          "file": "course/train/part-03.jsonl",
+          "rows": 1024,
+          "sha256": "c2e2f17ab88f1f87efcbada76f7d702c72725cb0631ca96729031242dde3467b"
+        },
+        {
+          "file": "course/train/part-04.jsonl",
+          "rows": 1024,
+          "sha256": "371877be35df95330e3ca43691943577591ad9575a051eeab40d2e1e528de734"
+        },
+        {
+          "file": "course/train/part-05.jsonl",
+          "rows": 1024,
+          "sha256": "3c9acc1ee9f95adad73f0256eb5b4d8c61437fa268dace0dce498fb752e8c708"
+        },
+        {
+          "file": "course/train/part-06.jsonl",
+          "rows": 1024,
+          "sha256": "b095da6d4ba219a78f80e3c3a928611eb199946827845d28f2ade096524c5404"
+        },
+        {
+          "file": "course/train/part-07.jsonl",
+          "rows": 1024,
+          "sha256": "4602c1ae4dd582049cc19c2b5438ffd3bfdbb01e721275327299dcbcc65b57d5"
+        },
+        {
+          "file": "course/train/part-08.jsonl",
+          "rows": 1024,
+          "sha256": "b61391969094e8060cab6ecc20bee19b399261481de33a5a276be4236a2a193e"
+        }
+      ],
+      "rows": 8192,
+      "sha256": "ebcfeb53472deaf1d60966627794cbd2ebaa0407fb50b486718fbfab3374ef38"
+    }
+  },
+  "version": "keep-or-use-v1"
+}

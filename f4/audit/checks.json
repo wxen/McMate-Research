@@ -1,0 +1,985 @@
+{
+  "attempts": 3518,
+  "back": {
+    "hist": {
+      "0": 20,
+      "1": 124,
+      "2": 48
+    },
+    "max": 2,
+    "median": 1.0,
+    "min": 0
+  },
+  "best": {
+    "hist": {
+      "1": 6,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 16,
+      "6": 20,
+      "7": 11,
+      "8": 16,
+      "9": 12,
+      "10": 19,
+      "11": 18,
+      "12": 12,
+      "13": 10,
+      "14": 4,
+      "15": 7,
+      "16": 6,
+      "17": 6,
+      "18": 1,
+      "19": 4,
+      "21": 3,
+      "22": 1,
+      "23": 2,
+      "25": 2,
+      "28": 1
+    },
+    "max": 28,
+    "median": 9.5,
+    "min": 1
+  },
+  "checks": {
+    "absolute_buckets": 141310,
+    "disagreements": 0,
+    "each_menu_answer": 2,
+    "full_path_counts": 2304,
+    "horizon_instances": 384,
+    "menu_cells_per_version": 96,
+    "option_cost_checks": 9216,
+    "pairs": 192,
+    "published": 1728,
+    "shadow_views": 576
+  },
+  "editions": [
+    {
+      "arm_order": {
+        "ABC": 32,
+        "ACB": 32,
+        "BAC": 32,
+        "BCA": 32,
+        "CAB": 32,
+        "CBA": 32
+      },
+      "by_answer": {
+        "AA": 48,
+        "AB": 48,
+        "AC": 48,
+        "AD": 48,
+        "BA": 48,
+        "BB": 48,
+        "BC": 48,
+        "BD": 48,
+        "CA": 48,
+        "CB": 48,
+        "CC": 48,
+        "CD": 48
+      },
+      "bytes": {
+        "A": [
+          1760,
+          1787.0,
+          1845
+        ],
+        "B": [
+          1875,
+          1902.0,
+          1960
+        ],
+        "C": [
+          1875,
+          1902.0,
+          1960
+        ]
+      },
+      "edition": 0,
+      "gap": 42,
+      "menu_answer_cells": 96,
+      "per_cell": 2
+    },
+    {
+      "arm_order": {
+        "ABC": 32,
+        "ACB": 32,
+        "BAC": 32,
+        "BCA": 32,
+        "CAB": 32,
+        "CBA": 32
+      },
+      "by_answer": {
+        "AA": 48,
+        "AB": 48,
+        "AC": 48,
+        "AD": 48,
+        "BA": 48,
+        "BB": 48,
+        "BC": 48,
+        "BD": 48,
+        "CA": 48,
+        "CB": 48,
+        "CC": 48,
+        "CD": 48
+      },
+      "bytes": {
+        "A": [
+          1765,
+          1792.0,
+          1850
+        ],
+        "B": [
+          1871,
+          1898.0,
+          1956
+        ],
+        "C": [
+          1871,
+          1898.0,
+          1956
+        ]
+      },
+      "edition": 1,
+      "gap": 40,
+      "menu_answer_cells": 96,
+      "per_cell": 2
+    },
+    {
+      "arm_order": {
+        "ABC": 32,
+        "ACB": 32,
+        "BAC": 32,
+        "BCA": 32,
+        "CAB": 32,
+        "CBA": 32
+      },
+      "by_answer": {
+        "AA": 48,
+        "AB": 48,
+        "AC": 48,
+        "AD": 48,
+        "BA": 48,
+        "BB": 48,
+        "BC": 48,
+        "BD": 48,
+        "CA": 48,
+        "CB": 48,
+        "CC": 48,
+        "CD": 48
+      },
+      "bytes": {
+        "A": [
+          1750,
+          1777.0,
+          1835
+        ],
+        "B": [
+          1859,
+          1886.0,
+          1944
+        ],
+        "C": [
+          1859,
+          1886.0,
+          1944
+        ]
+      },
+      "edition": 2,
+      "gap": 41,
+      "menu_answer_cells": 96,
+      "per_cell": 2
+    }
+  ],
+  "gap": {
+    "hist": {
+      "1": 154,
+      "2": 10,
+      "3": 4,
+      "4": 9,
+      "5": 2,
+      "6": 7,
+      "7": 3,
+      "9": 2,
+      "11": 1
+    },
+    "max": 11,
+    "median": 1.0,
+    "min": 1
+  },
+  "history": {
+    "hist": {
+      "8": 2,
+      "9": 19,
+      "10": 28,
+      "11": 32,
+      "12": 30,
+      "13": 23,
+      "14": 12,
+      "15": 15,
+      "16": 14,
+      "17": 10,
+      "18": 3,
+      "19": 2,
+      "20": 2
+    },
+    "max": 20,
+    "median": 12.0,
+    "min": 8
+  },
+  "moved": {
+    "hist": {
+      "1": 16,
+      "2": 51,
+      "3": 21,
+      "4": 39,
+      "5": 25,
+      "6": 19,
+      "7": 13,
+      "8": 6,
+      "9": 2
+    },
+    "max": 9,
+    "median": 4.0,
+    "min": 1
+  },
+  "n": 192,
+  "paid": {
+    "hist": {
+      "0": 170,
+      "1": 6,
+      "2": 8,
+      "3": 5,
+      "4": 2,
+      "5": 1
+    },
+    "max": 5,
+    "median": 0.0,
+    "min": 0
+  },
+  "pilot": {
+    "flip": 106,
+    "stable": 106,
+    "tie": 44
+  },
+  "programs": {
+    "accepted_is_done": {
+      "all": {
+        "available": 190,
+        "high": 500,
+        "low": 472,
+        "optimistic": 78,
+        "strict": 71,
+        "unique": 174
+      },
+      "circuit": {
+        "available": 31,
+        "high": 73,
+        "low": 70,
+        "optimistic": 13,
+        "strict": 12,
+        "unique": 29
+      },
+      "credit": {
+        "available": 32,
+        "high": 125,
+        "low": 118,
+        "optimistic": 10,
+        "strict": 8,
+        "unique": 28
+      },
+      "lift": {
+        "available": 32,
+        "high": 119,
+        "low": 114,
+        "optimistic": 13,
+        "strict": 13,
+        "unique": 29
+      },
+      "mode": {
+        "available": 31,
+        "high": 58,
+        "low": 56,
+        "optimistic": 15,
+        "strict": 13,
+        "unique": 29
+      },
+      "site": {
+        "available": 32,
+        "high": 49,
+        "low": 43,
+        "optimistic": 15,
+        "strict": 14,
+        "unique": 30
+      },
+      "step": {
+        "available": 32,
+        "high": 76,
+        "low": 71,
+        "optimistic": 12,
+        "strict": 11,
+        "unique": 29
+      }
+    },
+    "all_open": {
+      "all": {
+        "available": 192,
+        "high": 105,
+        "low": 92,
+        "optimistic": 166,
+        "strict": 162,
+        "unique": 188
+      },
+      "circuit": {
+        "available": 32,
+        "high": 4,
+        "low": 4,
+        "optimistic": 31,
+        "strict": 31,
+        "unique": 32
+      },
+      "credit": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "lift": {
+        "available": 32,
+        "high": 10,
+        "low": 10,
+        "optimistic": 27,
+        "strict": 27,
+        "unique": 32
+      },
+      "mode": {
+        "available": 32,
+        "high": 41,
+        "low": 41,
+        "optimistic": 27,
+        "strict": 27,
+        "unique": 32
+      },
+      "site": {
+        "available": 32,
+        "high": 31,
+        "low": 21,
+        "optimistic": 22,
+        "strict": 20,
+        "unique": 30
+      },
+      "step": {
+        "available": 32,
+        "high": 19,
+        "low": 16,
+        "optimistic": 27,
+        "strict": 25,
+        "unique": 30
+      }
+    },
+    "freeze_rate": {
+      "all": {
+        "available": 192,
+        "high": 39,
+        "low": 39,
+        "optimistic": 178,
+        "strict": 178,
+        "unique": 192
+      },
+      "circuit": {
+        "available": 32,
+        "high": 9,
+        "low": 9,
+        "optimistic": 29,
+        "strict": 29,
+        "unique": 32
+      },
+      "credit": {
+        "available": 32,
+        "high": 1,
+        "low": 1,
+        "optimistic": 31,
+        "strict": 31,
+        "unique": 32
+      },
+      "lift": {
+        "available": 32,
+        "high": 13,
+        "low": 13,
+        "optimistic": 28,
+        "strict": 28,
+        "unique": 32
+      },
+      "mode": {
+        "available": 32,
+        "high": 12,
+        "low": 12,
+        "optimistic": 27,
+        "strict": 27,
+        "unique": 32
+      },
+      "site": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "step": {
+        "available": 32,
+        "high": 4,
+        "low": 4,
+        "optimistic": 31,
+        "strict": 31,
+        "unique": 32
+      }
+    },
+    "full": {
+      "all": {
+        "available": 192,
+        "high": 0,
+        "low": 0,
+        "optimistic": 192,
+        "strict": 192,
+        "unique": 192
+      },
+      "circuit": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "credit": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "lift": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "mode": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "site": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "step": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      }
+    },
+    "myopic": {
+      "all": {
+        "available": 192,
+        "high": 349,
+        "low": 95,
+        "optimistic": 112,
+        "strict": 30,
+        "unique": 88
+      },
+      "circuit": {
+        "available": 32,
+        "high": 71,
+        "low": 29,
+        "optimistic": 13,
+        "strict": 2,
+        "unique": 15
+      },
+      "credit": {
+        "available": 32,
+        "high": 54,
+        "low": 15,
+        "optimistic": 22,
+        "strict": 9,
+        "unique": 15
+      },
+      "lift": {
+        "available": 32,
+        "high": 73,
+        "low": 11,
+        "optimistic": 21,
+        "strict": 3,
+        "unique": 11
+      },
+      "mode": {
+        "available": 32,
+        "high": 61,
+        "low": 10,
+        "optimistic": 22,
+        "strict": 5,
+        "unique": 13
+      },
+      "site": {
+        "available": 32,
+        "high": 46,
+        "low": 14,
+        "optimistic": 18,
+        "strict": 5,
+        "unique": 15
+      },
+      "step": {
+        "available": 32,
+        "high": 44,
+        "low": 16,
+        "optimistic": 16,
+        "strict": 6,
+        "unique": 19
+      }
+    },
+    "reset_credit": {
+      "all": {
+        "available": 192,
+        "high": 15,
+        "low": 11,
+        "optimistic": 184,
+        "strict": 183,
+        "unique": 191
+      },
+      "circuit": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "credit": {
+        "available": 32,
+        "high": 15,
+        "low": 11,
+        "optimistic": 24,
+        "strict": 23,
+        "unique": 31
+      },
+      "lift": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "mode": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "site": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "step": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      }
+    },
+    "reset_item": {
+      "all": {
+        "available": 192,
+        "high": 115,
+        "low": 91,
+        "optimistic": 171,
+        "strict": 168,
+        "unique": 188
+      },
+      "circuit": {
+        "available": 32,
+        "high": 50,
+        "low": 29,
+        "optimistic": 24,
+        "strict": 22,
+        "unique": 29
+      },
+      "credit": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "lift": {
+        "available": 32,
+        "high": 15,
+        "low": 15,
+        "optimistic": 27,
+        "strict": 27,
+        "unique": 32
+      },
+      "mode": {
+        "available": 32,
+        "high": 41,
+        "low": 38,
+        "optimistic": 26,
+        "strict": 25,
+        "unique": 31
+      },
+      "site": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "step": {
+        "available": 32,
+        "high": 9,
+        "low": 9,
+        "optimistic": 30,
+        "strict": 30,
+        "unique": 32
+      }
+    },
+    "reset_position": {
+      "all": {
+        "available": 192,
+        "high": 112,
+        "low": 108,
+        "optimistic": 169,
+        "strict": 167,
+        "unique": 188
+      },
+      "circuit": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "credit": {
+        "available": 32,
+        "high": 4,
+        "low": 4,
+        "optimistic": 31,
+        "strict": 31,
+        "unique": 32
+      },
+      "lift": {
+        "available": 32,
+        "high": 41,
+        "low": 41,
+        "optimistic": 24,
+        "strict": 24,
+        "unique": 32
+      },
+      "mode": {
+        "available": 32,
+        "high": 12,
+        "low": 11,
+        "optimistic": 29,
+        "strict": 28,
+        "unique": 31
+      },
+      "site": {
+        "available": 32,
+        "high": 15,
+        "low": 13,
+        "optimistic": 30,
+        "strict": 29,
+        "unique": 30
+      },
+      "step": {
+        "available": 32,
+        "high": 40,
+        "low": 39,
+        "optimistic": 23,
+        "strict": 23,
+        "unique": 31
+      }
+    },
+    "twin": {
+      "all": {
+        "available": 192,
+        "high": 320,
+        "low": 320,
+        "optimistic": 96,
+        "strict": 96,
+        "unique": 192
+      },
+      "circuit": {
+        "available": 32,
+        "high": 52,
+        "low": 52,
+        "optimistic": 16,
+        "strict": 16,
+        "unique": 32
+      },
+      "credit": {
+        "available": 32,
+        "high": 19,
+        "low": 19,
+        "optimistic": 16,
+        "strict": 16,
+        "unique": 32
+      },
+      "lift": {
+        "available": 32,
+        "high": 95,
+        "low": 95,
+        "optimistic": 16,
+        "strict": 16,
+        "unique": 32
+      },
+      "mode": {
+        "available": 32,
+        "high": 40,
+        "low": 40,
+        "optimistic": 16,
+        "strict": 16,
+        "unique": 32
+      },
+      "site": {
+        "available": 32,
+        "high": 46,
+        "low": 46,
+        "optimistic": 16,
+        "strict": 16,
+        "unique": 32
+      },
+      "step": {
+        "available": 32,
+        "high": 68,
+        "low": 68,
+        "optimistic": 16,
+        "strict": 16,
+        "unique": 32
+      }
+    },
+    "use_future_now": {
+      "all": {
+        "available": 192,
+        "high": 44,
+        "low": 44,
+        "optimistic": 177,
+        "strict": 177,
+        "unique": 192
+      },
+      "circuit": {
+        "available": 32,
+        "high": 11,
+        "low": 11,
+        "optimistic": 29,
+        "strict": 29,
+        "unique": 32
+      },
+      "credit": {
+        "available": 32,
+        "high": 1,
+        "low": 1,
+        "optimistic": 31,
+        "strict": 31,
+        "unique": 32
+      },
+      "lift": {
+        "available": 32,
+        "high": 13,
+        "low": 13,
+        "optimistic": 28,
+        "strict": 28,
+        "unique": 32
+      },
+      "mode": {
+        "available": 32,
+        "high": 15,
+        "low": 15,
+        "optimistic": 26,
+        "strict": 26,
+        "unique": 32
+      },
+      "site": {
+        "available": 32,
+        "high": 0,
+        "low": 0,
+        "optimistic": 32,
+        "strict": 32,
+        "unique": 32
+      },
+      "step": {
+        "available": 32,
+        "high": 4,
+        "low": 4,
+        "optimistic": 31,
+        "strict": 31,
+        "unique": 32
+      }
+    }
+  },
+  "referee": {
+    "primary": {
+      "edges": 17204,
+      "max_rounds": 15,
+      "max_states": 62,
+      "states": 4516
+    },
+    "twin": {
+      "edges": 17120,
+      "max_rounds": 13,
+      "max_states": 61,
+      "states": 4487
+    }
+  },
+  "steps": {
+    "hist": {
+      "1": 17,
+      "2": 12,
+      "3": 19,
+      "4": 26,
+      "5": 33,
+      "6": 34,
+      "7": 22,
+      "8": 14,
+      "9": 10,
+      "10": 3,
+      "11": 2
+    },
+    "max": 11,
+    "median": 5.0,
+    "min": 1
+  },
+  "strata": {
+    "all": {
+      "actual_rate_change": 86,
+      "cross": 137,
+      "flip": 96,
+      "held": 46,
+      "idle_win": 12,
+      "inverse_loss": 324,
+      "leave_live": 23,
+      "n": 192,
+      "same_origin": 144,
+      "service_win": 36,
+      "twin_loss": 320,
+      "wait": 48,
+      "work": 59
+    },
+    "circuit": {
+      "actual_rate_change": 20,
+      "cross": 20,
+      "flip": 16,
+      "held": 16,
+      "idle_win": 3,
+      "inverse_loss": 65,
+      "leave_live": 0,
+      "n": 32,
+      "same_origin": 32,
+      "service_win": 0,
+      "twin_loss": 52,
+      "wait": 3,
+      "work": 0
+    },
+    "credit": {
+      "actual_rate_change": 13,
+      "cross": 20,
+      "flip": 16,
+      "held": 0,
+      "idle_win": 0,
+      "inverse_loss": 21,
+      "leave_live": 16,
+      "n": 32,
+      "same_origin": 28,
+      "service_win": 16,
+      "twin_loss": 19,
+      "wait": 16,
+      "work": 32
+    },
+    "lift": {
+      "actual_rate_change": 14,
+      "cross": 26,
+      "flip": 16,
+      "held": 12,
+      "idle_win": 4,
+      "inverse_loss": 87,
+      "leave_live": 0,
+      "n": 32,
+      "same_origin": 14,
+      "service_win": 3,
+      "twin_loss": 95,
+      "wait": 7,
+      "work": 3
+    },
+    "mode": {
+      "actual_rate_change": 15,
+      "cross": 24,
+      "flip": 16,
+      "held": 12,
+      "idle_win": 4,
+      "inverse_loss": 38,
+      "leave_live": 1,
+      "n": 32,
+      "same_origin": 28,
+      "service_win": 2,
+      "twin_loss": 40,
+      "wait": 6,
+      "work": 3
+    },
+    "site": {
+      "actual_rate_change": 12,
+      "cross": 22,
+      "flip": 16,
+      "held": 0,
+      "idle_win": 0,
+      "inverse_loss": 49,
+      "leave_live": 4,
+      "n": 32,
+      "same_origin": 28,
+      "service_win": 8,
+      "twin_loss": 46,
+      "wait": 8,
+      "work": 12
+    },
+    "step": {
+      "actual_rate_change": 12,
+      "cross": 25,
+      "flip": 16,
+      "held": 6,
+      "idle_win": 1,
+      "inverse_loss": 64,
+      "leave_live": 2,
+      "n": 32,
+      "same_origin": 14,
+      "service_win": 7,
+      "twin_loss": 68,
+      "wait": 8,
+      "work": 9
+    }
+  }
+}
