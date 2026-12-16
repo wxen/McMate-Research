@@ -6,6 +6,10 @@
 
 [English](README.md) · [数据卡](DATA_CARD.zh-CN.md) · [许可全文](LICENSE) · [GitHub](https://github.com/wxen/McMate-Research) · [Gitee](https://gitee.com/fruit-whisperer/mcmate-research)
 
+## v0.6.0　批量制作与替代材料
+
+[批量制作训练集](batches/README.zh-CN.md)包含 768 组双订单，区分原始输入、预先换算和辅助读表。运行 `python -I -B -S -X utf8 batches/tool.py verify` 核对全部 12,288 个求解结果。另有新题生成、去重、无标签导出、配对计分和规则对照工具。
+
 ## v0.5.0　双物资履约与运货统计
 
 [双物资履约训练集](promises/README.zh-CN.md)新增 768 组三情境任务。每组都有两套题面、四种布局，导出共 18,432 条监督记录。训练时保留整组。运行 `python -I -B -S -X utf8 promises/controls.py` 可重算规则对照。[运货配对统计](courier_stats/README.zh-CN.md)另行支持本地复算双情境数据，运行 `python -I -B -S -X utf8 courier_stats demo` 体验合成示例。

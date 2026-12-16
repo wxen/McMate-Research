@@ -2,6 +2,14 @@
 
 [简体中文](DATA_CARD.zh-CN.md)
 
+## Additions in v0.6.0
+
+[Batches](batches/README.md) covers uncertain stock, reserves and overlapping ingredient choices. Each of the 768 training families contains two orders that differ in one field. The training set has 1,536 distinct net orders under material relabeling and slot permutation. It produces 6,144 Chinese prompts per form, 18,432 overall. A verifier compares maximum flow with subset enumeration for both supply endpoints and all four batch counts. The [unit tests](batches/test_oracles.py) include separate assignment checks.
+
+There are 192 families per intervention and 48 per ordered action transition across interventions. The labels change in 576 pairs. Balancing quotas constrain the construction and do not estimate the prevalence of real inventory problems. The full recipe form N, the normalized form B and the sufficient table form T support different claims. Report first-view and all-view joint success separately by form and by whether the answer changes. Include fixed-rule scores. For example, treating slots independently solves 418 training pairs and greedy assignment solves 553.
+
+The reproducible training file excludes an additional [reference archive](batches/reference.jsonl) of 768 older synthetic training pairs. The older archive has 60 pairs with equivalent effective graphs. Scores on either training file are self-checks. Use the [exporter](batches/tool.py) to present only one question at a time. The public generator excludes training orders by effective resource graph after clipping unusable excess, and accepts additional panels to exclude. Further draws share the construction logic. Keep whole families together, keep labels with the evaluator, and reserve separate tasks for transfer claims. There are no reader predictions or gameplay traces in this addition.
+
 ## Additions in v0.5.0
 
 [Promises](promises/README.md) asks which order can be filled soonest after protecting two earlier commitments and a reserve of each material. The 768 families contain 2,304 states and produce 18,432 supervised examples in Chinese. There are 16,896 distinct questions. Families share offers across their states. In the balance presentation, two states of every steady and offset family have exactly the same question and label under a fixed layout. Repeats preserve weighting. Split by whole families and account for related rewrites.

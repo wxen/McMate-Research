@@ -8,6 +8,7 @@ When should a game agent change its decision? These benchmarks pair situations t
 
 | Goal | Start here | Unit of evidence |
 | --- | --- | --- |
+| Plan batches with substitute ingredients | [Batches](batches/README.md) and [paired scorer](batches/tool.py) | 768 pairs, three representations, four layouts per state |
 | Allocate materials across outstanding orders | [Promises](promises/README.md) and [shortcut checks](promises/controls.py) | 768 three-state families with changing and stable answers |
 | Recount paired choices | [Courier paired statistics](courier_stats/README.md) | Family-level comparisons from your own records or an artificial demonstration |
 | Train on decisions that must change | [Courier](courier/README.md) and [reference policies](courier/controls.py) | 768 pairs, 1,536 states, eight kinds of change |
@@ -34,6 +35,15 @@ The first two commands check the file manifest and the flow rules. The last two 
 
 The flow tasks cover ascent, crafting, fuel allocation, caching, conversion and water collection. Condition B adds the immediate item deficits after each choice. Travel costs and future commitments still require planning. The graph contains 3,014 case-specific states and 6,064 directed transitions. Among the states, 103 already satisfy the goal, 1,569 can still reach it and 1,342 cannot.
 
+### Batch planning with alternative ingredients
+
+```sh
+python -I -B -S -X utf8 batches/tool.py verify
+python -I -B -S -X utf8 batches/tool.py controls
+```
+
+The [Batches guide](batches/README.md) shows how to create disjoint panels, export one prompt at a time and score two readers on identical questions. The data include raw inputs, normalized counts and a separate table-reading condition. A greedy allocator solves 553 of 768 training pairs, so inspect its errors before interpreting a high aggregate score.
+
 ### Orders and paired choices
 
 ```sh
@@ -53,6 +63,7 @@ This check verifies six shards, tests invariance across eight views and reproduc
 
 ## Keep training and evaluation separate
 
+- **Batches.** Use [train.jsonl](batches/train.jsonl) for training. The [generator](batches/README.md) checks for overlapping net orders even when materials are renamed. Keep all 24 prompts in a family together.
 - **Promises.** Train from [promises/train.jsonl](promises/train.jsonl). Run `python -I -B -S -X utf8 promises/promises.py verify` and use the [grouped exporter](promises/README.md). Keep all states, presentations and layouts of each family together. No public evaluation split.
 - **Courier.** Use [courier/train.jsonl](courier/train.jsonl) for supervised training. Run `python -I -B -S -X utf8 courier/examples.py menu --limit 1` to inspect a pair. This series has no public evaluation split.
 - **Course.** Load only `course/train/part-*.jsonl` for supervised training. The calibration split uses a different schema. The [training guide](f3_train/TRAINING.md) and [independence checks](f3_train/INDEPENDENCE.md) explain how pairs and overlap checks work.
