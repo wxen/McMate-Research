@@ -8,6 +8,8 @@ When should a game agent change its decision? These benchmarks pair situations t
 
 | Goal | Start here | Unit of evidence |
 | --- | --- | --- |
+| Allocate materials across outstanding orders | [Promises](promises/README.md) and [shortcut checks](promises/controls.py) | 768 three-state families with changing and stable answers |
+| Recount paired choices | [Courier paired statistics](courier_stats/README.md) | Family-level comparisons from your own records or an artificial demonstration |
 | Train on decisions that must change | [Courier](courier/README.md) and [reference policies](courier/controls.py) | 768 pairs, 1,536 states, eight kinds of change |
 | Train a four-choice model | [Course](course/README.md) and [generator](f3_train/README.md) | 8,192 supervised examples in 4,096 pairs, plus 1,024 separate calibration inputs |
 | Test inventory commitments | [F3](f3/README.md) and [analysis plan in English](f3/PREREG.en.md) | 192 events, each with nine presentations |
@@ -32,6 +34,15 @@ The first two commands check the file manifest and the flow rules. The last two 
 
 The flow tasks cover ascent, crafting, fuel allocation, caching, conversion and water collection. Condition B adds the immediate item deficits after each choice. Travel costs and future commitments still require planning. The graph contains 3,014 case-specific states and 6,064 directed transitions. Among the states, 103 already satisfy the goal, 1,569 can still reach it and 1,342 cannot.
 
+### Orders and paired choices
+
+```sh
+python -I -B -S -X utf8 promises/controls.py
+python -I -B -S -X utf8 courier_stats demo
+```
+
+The first command counts how often shortcuts solve a whole Promises family. The second checks paired statistics on an artificial Courier panel. Neither tool calls a model.
+
 ### Geometry and occlusion
 
 ```sh
@@ -42,6 +53,7 @@ This check verifies six shards, tests invariance across eight views and reproduc
 
 ## Keep training and evaluation separate
 
+- **Promises.** Train from [promises/train.jsonl](promises/train.jsonl). Run `python -I -B -S -X utf8 promises/promises.py verify` and use the [grouped exporter](promises/README.md). Keep all states, presentations and layouts of each family together. No public evaluation split.
 - **Courier.** Use [courier/train.jsonl](courier/train.jsonl) for supervised training. Run `python -I -B -S -X utf8 courier/examples.py menu --limit 1` to inspect a pair. This series has no public evaluation split.
 - **Course.** Load only `course/train/part-*.jsonl` for supervised training. The calibration split uses a different schema. The [training guide](f3_train/TRAINING.md) and [independence checks](f3_train/INDEPENDENCE.md) explain how pairs and overlap checks work.
 - Each of F3 and F4 has three conditions and three surface variants per event, for 1,728 requests per suite. Present one request at a time. Group all nine presentations by event for statistical analysis. The original [F3](f3/PREREG.md) and [F4](f4/PREREG.md) preregistrations define the primary comparisons.

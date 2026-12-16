@@ -6,6 +6,10 @@
 
 [English](README.md) · [数据卡](DATA_CARD.zh-CN.md) · [许可全文](LICENSE) · [GitHub](https://github.com/wxen/McMate-Research) · [Gitee](https://gitee.com/fruit-whisperer/mcmate-research)
 
+## v0.5.0　双物资履约与运货统计
+
+[双物资履约训练集](promises/README.zh-CN.md)新增 768 组三情境任务。每组都有两套题面、四种布局，导出共 18,432 条监督记录。训练时保留整组。运行 `python -I -B -S -X utf8 promises/controls.py` 可重算规则对照。[运货配对统计](courier_stats/README.zh-CN.md)另行支持本地复算双情境数据，运行 `python -I -B -S -X utf8 courier_stats demo` 体验合成示例。
+
 ## v0.4.0　运货任务
 
 [运货训练集](courier/README.zh-CN.md)新增 768 组、1,536 个情境，覆盖八种条件变化。每组只有一项条件发生变化，合规方案的最优选择随之改变。可按整张菜单或单项报价训练。使用 `python -I -B -S -X utf8 courier/examples.py menu --limit 1` 预览一组。本系列只发布训练数据。

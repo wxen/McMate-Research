@@ -2,6 +2,16 @@
 
 [简体中文](DATA_CARD.zh-CN.md)
 
+## Additions in v0.5.0
+
+[Promises](promises/README.md) asks which order can be filled soonest after protecting two earlier commitments and a reserve of each material. The 768 families contain 2,304 states and produce 18,432 supervised examples in Chinese. There are 16,896 distinct questions. Families share offers across their states. In the balance presentation, two states of every steady and offset family have exactly the same question and label under a fixed layout. Repeats preserve weighting. Split by whole families and account for related rewrites.
+
+Of the 768 families, 576 require a change of winner and 192 keep their winner. Choosing the fastest offer without checking any commitments solves 48 complete families. Protecting the reserve alone solves 49. Both shortcuts miss every dynamic family on this file. Run the [numerical controls](promises/controls.py) to recompute the counts. Comparing raw ledgers and displayed balances also changes wording and length. These counts describe a training distribution. The release supplies no independent Promises benchmark.
+
+[Courier paired statistics](courier_stats/README.md) adds a separate numerical reader for two-state Courier comparisons. It checks the combinations of scores or counts that a caller supplies. It includes an artificial demonstration, conditional comparisons and small tests. No caller records are provided. A directional sign check is distinct from testing an interaction. Keep private records and block counts local.
+
+These additions are original synthetic material and analysis tools contributed by the McMate project author under the [repository license](LICENSE). This release includes no application internals, private evaluations, real player records, provider responses or model weights.
+
 ## Additions in v0.4.0
 
 [Courier](courier/README.md) adds one training file, a reader, a checker, deterministic controls and tests. The McMate project author contributed this original synthetic material under the repository [LICENSE](LICENSE). The file contains 768 pairs in eight contiguous blocks. Every pair contains four offers, two states, a changed-field index and two solver labels. A single rule input differs between states. The least expensive feasible offer must change. No provider output, real player data, application source, adapter weights or evaluation split is distributed in this addition.
