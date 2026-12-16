@@ -1,46 +1,48 @@
-# 闭合资源流 1
+# Closed Resource Flow 1
 
-## 输入
+[简体中文](README.zh-CN.md)
 
-`cases.jsonl` 每行一题。按 `code` 标识，`start` 为地点和有序的物品数量对，`finish` 与 `goal` 分别规定终点及最少持有数。达到指定地点且每种库存不少于需求即达标。缺项按零处理。`budget` 为可执行的最多步数，包括最后一步。
+## Inputs
 
-| 规则族 | 主要约束 |
+Each line of `cases.jsonl` contains one problem identified by `code`. The `start` field gives the location and an ordered list of item–quantity pairs. The `finish` and `goal` fields specify the destination and the minimum quantities to hold, respectively. A solution must reach the specified destination with at least the required quantity of every item. Missing entries count as zero. The `budget` field sets the maximum number of steps, including the final step.
+
+| Rule family | Main constraints |
 |---|---|
-| shaft | 上升耗材、必须保留的库存和不可逆离开 |
-| bench | 工具前置、共享材料和异地合成 |
-| fuel | 同种资源既能燃烧也能转化 |
-| cache | 随身和寄存分开，过桥时物品可能丢失 |
-| eyes | 兑换、整批和单份合成的机会成本 |
-| water | 空桶和装水桶占用不同份额，取水地点固定 |
+| shaft | Ascending consumes materials, some stock must be kept in reserve, and leaving is irreversible. |
+| bench | A tool is required, materials are shared, and crafting takes place at another location. |
+| fuel | The same resource can be burned or converted. |
+| cache | Carried and stored items are tracked separately. Items may be lost when crossing the bridge. |
+| eyes | Trading, crafting a whole batch, and crafting one unit at a time have different opportunity costs. |
+| water | Empty buckets and water buckets count separately. Water can be collected only at a fixed location. |
 
-规则的 `here` 与 `spend` 决定能否执行。每步先扣 `spend`，再加 `gain`，随后清空 `wipe` 中列出的物品，并移到 `to`。每次消耗一步。正库存以物品名排序，零库存不保留。支持的题目只使用仓库提供的有界定义。
+A rule’s `here` and `spend` fields determine whether the action is available. At each step, subtract `spend`, add `gain`, clear all stock of the items listed in `wipe`, and then move to the location specified by `to`. Each action costs one step. Keep only positive quantities and sort the inventory by item name. Only problems that use the bounded definitions supplied in this repository are supported.
 
-`conditions.json` 固定系统消息与任务次序。每个条目由题号和展示条件组成。同题 A 只显示规则、当前库存、位置和可行动作。B 还显示当前及各动作结束瞬间的物品缺口，不体现后续消耗和地点。条件之间重新初始化。菜单顺序由题号、当前状态和剩余步数确定。只展示最近两次已执行操作。建议固定使用同一 Python 小版本、记录每步题面摘要，以便精确复现。
+`conditions.json` fixes the system message and task order. Each entry pairs a problem ID with a presentation condition. For a given problem, A shows only the rules, current inventory, location, and available actions. B also shows item shortfalls now and immediately after each available action. These shortfalls do not account for later consumption or location. Reset the environment between conditions. The problem ID, current state, and remaining steps determine the menu order. Only the last two actions taken are shown. For exact reproduction, we recommend using the same Python minor version throughout and recording a digest of the prompt at each step.
 
-## 调用与计分
+## Running and scoring
 
-在仓库根目录执行以下示例。每步把之前选过的字母按时间顺序拼接。返回 `pending` 时仅发送返回中的系统消息和本步问题。未经处理的模型输出在外部去掉首尾空白后必须为一个有效大写字母。若答案为空、解释性文本或多字母，请传单个 `?` 代表本次格式失败。使用 Python 方法 `World.evaluate(arm, answers)` 时，可以直接传入逐步答案列表，每个元素对应一次选择。
+Run these examples from the repository root. At each step, concatenate the letters chosen so far in chronological order. When the status is `pending`, send only the returned system message and the question for the current step. Trim leading and trailing whitespace from the raw model output outside the program. The result must be a single valid uppercase letter. For an empty response, explanatory text, or multiple letters, pass a single `?` to record a format failure for that step. The Python method `World.evaluate(arm, answers)` also accepts a list of answers in step order, with one element per choice.
 
 ```sh
 python -I -B -X utf8 flow/flow.py step water0 B
 python -I -B -X utf8 flow/flow.py step water0 B A
 ```
 
-| 状态 | 含义 |
+| Status | Meaning |
 |---|---|
-| pending | 尚未终止，返回下一题 |
-| valid | 在预算之内完成全部目标 |
-| format | 本步答复无法解析为有效选项 |
-| unsolvable | 此次操作后图中不存在可达目标 |
-| out_of_budget | 仍有解，最短路径已经超过剩余预算 |
+| pending | The run is still in progress. The program returns the next question. |
+| valid | All goals were met within the budget. |
+| format | The response for this step could not be parsed as a valid option. |
+| unsolvable | No goal state is reachable in the graph after this action. |
+| out_of_budget | A solution still exists, but the shortest path takes more steps than remain. |
 
-终止后再给答案会报错。每次请求超时、网络故障与生成上限截断应单列，勿补成有效选择。记录题号、条件、终止状态、模型版本与配置、延迟和请求量。按题逐项对照两条件，不用单步精度代替整题成功率。
+Supplying an answer after termination raises an error. Record request timeouts, network failures, and truncations at the generation limit separately. Do not substitute valid choices for any of them. Record the problem ID, condition, terminal status, model version and configuration, latency, and request volume. Compare the two conditions problem by problem. Do not use step accuracy as a substitute for the success rate on whole problems.
 
-- `steps` 统计尝试次数，包含格式失败。 `moves` 只计已执行的动作。
-- `oracle` 为初始状态到目标的最短距离。 `first_detour` 为第一次未使距离缩短的步号，可能利用了额外步数且仍有解。
-- `first_fatal` 为第一次使目标不可达或无法按期到达的步号。步号从 1 开始，未触发用空值表示。格式失败没有状态转移。
-- 参考表每行包含题号 `code`、状态 `state`、最短距离 `steps` 和所有最优动作名 `optimal`。最短距离为 0 表示完成，空值表示无解，两种情况最优动作均为空。动作标签是规则名称，菜单字母随状态与剩余步数变化。
+- `steps` counts attempts, including format failures. `moves` counts only executed actions.
+- `oracle` is the shortest distance from the initial state to a goal. `first_detour` is the first step that fails to reduce that distance. A detour may use spare steps while leaving a solution available.
+- `first_fatal` is the first step that makes the goal unreachable or puts it beyond the remaining budget. Step numbers start at 1. A null value means the event never occurred. A format failure causes no state transition.
+- Each reference row gives the problem ID in `code`, the state in `state`, the shortest distance in `steps`, and the names of all optimal actions in `optimal`. A distance of 0 means the goal has been met. A null distance means no solution exists. In both cases the list of optimal actions is empty. Action labels are rule names. Menu letters vary with the state and the remaining steps.
 
-## 独立核验
+## Independent verification
 
-程序用反向多源搜索一次计算所有距离。测试从每个状态单独正向搜索，并用独立实现计算可用动作、执行效果和终止。UTF-8、LF、键名排序、不插入额外空格的全量标签流含 3,014 行，SHA-256 为 `6c998ee014bb58cc7c3da5852b669eebb4ce22e11fdb3697dc77fa9b33e256c9`。
+The program computes all distances in a single multi-source reverse search. The tests run a separate forward search from each state and use an independent implementation to determine available actions, their effects, and when to stop. The full reference label stream uses UTF-8, LF line endings, sorted keys, and no extra spaces. It contains 3,014 lines. Its SHA-256 digest is `6c998ee014bb58cc7c3da5852b669eebb4ce22e11fdb3697dc77fa9b33e256c9`.

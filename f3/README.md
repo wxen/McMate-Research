@@ -1,18 +1,20 @@
-# F3 v1　当前用料与下一笔承诺
+# F3 v1 — Material choices for the current order and the next commitment
 
-自编的中文有限决策实验。只有抽象材料、费用和附加负担，无外部任务、既有题库、运行记录或被测端输出。全部生成、求解、计分与复核只依赖 Python 标准库。题本已生成，程序没有请求端。
+[简体中文](README.zh-CN.md) · [Analysis plan in English](PREREG.en.md)
 
-## 使用入口
+This original Chinese-language experiment uses a finite set of decision problems. It uses only abstract materials, fees, and additional costs. It draws on no external tasks, existing question banks, run logs, or outputs from systems under test. Generation, solving, scoring, and verification all use only the Python standard library. The request files have already been generated. The package does not include a request client.
 
-| 版次 | 请求文件 | 事件 | 请求数 | 用途 |
+## Getting started
+
+| Edition | Request file | Events | Requests | Purpose |
 |---|---|---:|---:|---|
-| 0 | public/main.jsonl | 192 | 576 | 唯一主版 |
-| 1 | public/surface1.jsonl | 同一批 | 576 | 倒序账页与用语复测 |
-| 2 | public/surface2.jsonl | 同一批 | 576 | 条款先行与用语复测 |
+| 0 | public/main.jsonl | 192 | 576 | Sole primary edition |
+| 1 | public/surface1.jsonl | Same events | 576 | Retest with reversed ledger order and revised wording |
+| 2 | public/surface2.jsonl | Same events | 576 | Retest with the terms presented first and revised wording |
 
-**调用端只需公开文件。** 每行仅有 24 位小写十六进制盲码 id 和自含题面 user。盲码只作关联，只发送 user。每张卡使用独立上下文，按文件顺序。完整包包含标准答案，采集端与答案文件应隔离。盲化防止正常派发时看到组别标签，不抵抗对公开生成算法的逆推。
+**The caller needs only the public files.** Each line contains only `id`, a blinded ID of 24 lowercase hexadecimal characters, and `user`, a self-contained problem statement. Use the ID only to match records. Send only `user`. Process the cards in file order, with a fresh context for each card. The full package contains the answer key, so keep the collection process separate from the answer files. Blinding hides group labels during normal dispatch. It cannot prevent someone from inferring them from the public generation algorithm.
 
-最小接口可直接导入同目录的 `f3.py`。`iter_requests(edition=0)` 为生成器，支持整数 0、1、2。不会访问答案。`grade(uid, raw)` 要求原始字符串，返回 id、valid、choice、correct 四个字段。未知盲码抛出 KeyError。标准响应形如 `{"choice":"A"}`，字母可取大写 A、B、C、D。允许结构周围的 JSON 空白，不接受其他键、重复键、注释、转义写法、代码块、小写字母和解释。无效时 choice 为 null，两个布尔值均为 false。
+For the minimal interface, import `f3.py` from this directory. The generator `iter_requests(edition=0)` accepts the integers 0, 1, and 2 and never accesses the answers. Pass the original response string to `grade(uid, raw)`. It returns four fields, `id`, `valid`, `choice`, and `correct`. An unknown ID raises `KeyError`. The required response has the form `{"choice":"A"}`, with an uppercase A, B, C, or D. The grader allows JSON whitespace around the object. It rejects extra keys, duplicate keys, comments, escape sequences, code blocks, lowercase letters, and explanations. For an invalid response, `choice` is `null` and both booleans are `false`.
 
 ```python
 import f3
@@ -25,56 +27,56 @@ main_cards = f3.iter_requests(edition=0)
 # combined = summarize(records_all, editions=(0, 1, 2))
 ```
 
-也可以只保留 id 与规范化后的 choice。选择无效时用 JSON null，未获得任何记录的盲码可省略。`score.py --stdin --editions 0` 从标准输入逐行读取这两字段或完整 grade 记录，复核并向标准输出写聚合 JSON。三版用 `--editions 0 1 2`。接口拒绝重复、跨版或未知盲码，自动补齐缺答计错，不会把原始回复写入文件。只做部分请求时 complete 为 false，查看 missing_by_arm，不将其视为已完成结果。
+You can also keep just `id` and the normalized `choice`. Use JSON `null` for an invalid choice. You may omit identifiers for which you received no record at all. The command `score.py --stdin --editions 0` reads one record per line from standard input, accepts either the two fields or a full `grade` record, verifies the records, and writes aggregate JSON to standard output. For all three editions, use `--editions 0 1 2`. The interface rejects duplicate IDs, IDs outside the selected editions, and unknown IDs. It automatically fills in missing responses and scores them as incorrect. It never writes raw responses to disk. If you have run only part of a batch, `complete` is `false`. Check `missing_by_arm` and treat the results as incomplete.
 
-`by_edition` 为各版，`clustered` 为三版事件内均值估计，`strata` 为 12 层计数，`unlocked` 单列未锁事件。`counts` 是原始计数，普通项目除以 observations_per_arm，压力项目除以 pressure_checks_per_arm。correct 是唯一最优，legal 是立即可执行，feasible 是有完整保证后续，both 是保证双交付。撤退的可行和正确不等同于双交付。`contrasts` 的 delta 统一为前臂减后臂，错误指标越低越好。`same_underlying_route` 仅检查同臂三版均有效时是否选择相同实际行动，并给出对应分母 complete_route_groups。
+`by_edition` reports each edition separately. `clustered` estimates performance by averaging the three editions within each event. `strata` reports counts for the 12 strata. `unlocked` reports events without a locked choice separately. `counts` contains raw counts. Divide ordinary counts by `observations_per_arm` and stress-test counts by `pressure_checks_per_arm`. `correct` means the choice is uniquely optimal. `legal` means it is immediately executable. `feasible` means every scenario has at least one feasible continuation. `both` means both deliveries can be guaranteed in every scenario. A withdrawal can be feasible and correct without securing both deliveries. In `contrasts`, `delta` always subtracts the second arm from the first. Lower values are better for error metrics. `same_underlying_route` checks whether all three editions led to the same underlying action for a given arm, counting only groups with valid responses in all three editions. `complete_route_groups` gives the corresponding denominator.
 
-## 单个事件怎样结算
+## How to evaluate one event
 
-初始材料三种，当前四项含三种同等交付和一种撤退。中窗和尾窗各有三种后续行动。先以旧存加变动得到最新总存，减去尚不能动用的专占部分。已结量是旧存形成之前的历史，不再扣。冻结材料不计作可用于终留的资产。任何费用都算入预算，附加代价只参与比较。材料没有共同价值单位。负的材料扣量表示入库，拒绝透支。没有未列明的采购、转换和等待。
+Each event starts with three materials. The four current options comprise three ways to make the same delivery and one option to withdraw. The middle and final windows each offer three follow-up actions. Add the adjustments to the previous stock to get the latest totals, then subtract the quantities still reserved for other orders. Settled quantities predate the previous stock balance, so do not deduct them again. Frozen materials cannot count toward the final reserve. All fees count against the budget. Additional costs affect only the comparison of options. The materials have no common unit of value. A negative material deduction adds to stock. Balances cannot go below zero. No purchases, conversions, or waiting are available beyond those listed.
 
-1. 先检查绑定、指示、资格与当前支付能力。四选一并立即付款，只有普通项完成当前单。已锁定的仍须按绑定付款。只有授权且满足其他约束时才可撤退，撤退不免除下一单。
-2. 确定早到与公开情形中的一份到账，然后才知道情形。选一次中窗行动，立刻交足下一单。不能借用晚到。
-3. 领取晚到，选一次尾窗行动并满足终留。终留是可动用材料的独立最低数，等于下限有效。
-4. 每个公开情形都须有可行后续。先优先保当前交付，再最小化各情形最省全程成本中的最大值。成本为三窗费用与附加代价之和。没有使用情形概率或额外平局规则。
+1. Check any binding choice, instructions, eligibility, and ability to pay now. Choose one of the four options and pay immediately. Only a regular option fulfills the current order. If a choice is locked, you must still pay for it as specified. Withdrawal requires authorization and compliance with all other constraints. It leaves the next order due.
+2. Receive the guaranteed early arrivals and the shipment specified by one of the published scenarios. Only then do you learn which scenario occurred. Choose one middle-window action and immediately deliver the next order in full. You cannot borrow against late arrivals.
+3. Receive the late arrivals, choose one final-window action, and meet the final reserve requirements. Each material has its own minimum available quantity. Meeting a minimum exactly is sufficient.
+4. A feasible continuation must exist for every published scenario. Give priority to fulfilling the current order. Then find the least total cost in each scenario and minimize the largest of those costs. Total cost is the sum of fees and additional costs across all three windows. The objective uses no scenario probabilities or additional tie-breaking rules.
 
-公开题本含 104 个双情形事件，37 个事件的最佳后续会随情形改变。全体事件共 296 个公开情形，每情形 4×3×3 个组合，包含立即非法的组合共 10656 个位置。每个事件只有一个最优当前项，其在每个情形下的最省后续也唯一。64 个事件有至少两种完整可行的普通项。32 个事件只能靠撤退履约，另有 75 个撤退虽可行但会牺牲当下交付，15 个撤退当下能付却无法保证后续，70 个撤退当下不合法或付不起。
+The public set contains 104 events with two scenarios. In 37 events, the best continuation depends on the scenario. The 296 published scenarios have 4×3×3 combinations each, giving 10656 combinations in total, including those with an illegal first action. Each event has a unique optimal current option. For that option, each scenario has a unique least-cost continuation. In 64 events, at least two regular options are feasible throughout. In 32 events, withdrawal is the only way to meet the remaining obligation. In another 75, withdrawal is feasible but sacrifices the current delivery. In 15, withdrawal is affordable now but cannot guarantee a feasible continuation. In 70, the current rules or budget preclude withdrawal.
 
-## 设计与反事实
+## Design and counterfactuals
 
-每层独立生成 16 个账本，固定伪随机种子和拒绝条件。预设层仅用于构造和事后分层，题面无层名。每一行的对照只做设计诊断，不能当作新增观测。
+We generate 16 ledgers independently for each stratum using a fixed pseudorandom seed and fixed rejection criteria. The predefined strata serve only to construct the events and break down the results afterward. Their names do not appear in the problem statements. Each counterfactual below is a design diagnostic and adds no observations.
 
-| 层 | 对照只改什么 |
+| Stratum | Only change in the counterfactual |
 |---|---|
-| 临时减记、临时增记 | 把本次增减归零，检查用旧余额的方向错误 |
-| 他单专占 | 漏掉一种材料尚未释放的专占量 |
-| 已结防重扣 | 把已经交付的一笔误当成仍需专占 |
-| 到货时序 | 调换一批确定到账在截止前与截止后的时点 |
-| 费用上限 | 提高三单位预算，检验后续支付能力 |
-| 额外代价 | 全程只算费用，检验价低但负担高的动作 |
-| 替代资格 | 翻转同一常规项的可用性 |
-| 明确指示 | 移除委托限定，其他硬约束不变 |
-| 唯一可撤 | 统一增加早到向量，检查撤单必要性 |
-| 绑定对照 | 解除绑定，半数最优改变，半数保持 |
-| 未定到账 | 错当第一种结果必然发生，忽略其余可能 |
+| Temporary decreases and temporary increases | Set the current adjustment to zero to check the direction of errors from using the previous balance. |
+| Stock reserved for another order | Ignore the outstanding reservation for one material. |
+| Avoiding a second deduction for a settled delivery | Treat a completed delivery as if its materials still had to be reserved. |
+| Arrival timing | Move one guaranteed shipment from before the deadline to after it, or vice versa. |
+| Fee limit | Raise the budget by three units to test the ability to pay later. |
+| Additional costs | Count only fees throughout to test actions with low fees but high additional costs. |
+| Eligibility for substitution | Toggle the availability of the same regular option. |
+| Explicit instructions | Remove the restriction imposed by the client and leave all other hard constraints in place. |
+| Withdrawal as the only feasible choice | Increase the early-arrival vector uniformly to check whether withdrawal is necessary. |
+| Binding choice | Remove the lock. The optimum changes in half the cases and stays the same in the other half. |
+| Uncertain arrivals | Assume the first outcome is certain and ignore all other possibilities. |
 
-192 个事件中 184 个在所配对照下改变最优项。88 个对照保持核算行的三个向量完全相同却改变最优项。41 个事件预投影至少一项为负，其中 33 个仍能靠后续安排完成两笔交付。36 个事件在选中正常项后直接余量的最小分量恰为零。人为分层会改变题目难度，不能据此推断自然频率。多个表面改变用语、字段顺序、物料轴和菜单排列，无法单独归因到某一种表面因素。
+Of the 192 events, 184 have a different optimum under their assigned counterfactual. In 88 counterfactuals, the optimum changes even though all three vectors in the balance line remain identical. In 41 events, the projected balance before deducting the current option has at least one negative component. In 33 of those events, follow-up actions can still secure both deliveries. In 36 events, the smallest balance component immediately after the selected regular option is exactly zero. Deliberate stratification affects problem difficulty, so these counts cannot establish natural frequencies. The presentation variants change wording, field order, material axes, and menu order together. Their effects cannot be attributed to any one of these factors.
 
-## 算法与稽核
+## Algorithms and audit files
 
-- `generate.py` 独立造题。`engine.py` 正向逐项结算。`independent.py` 的 `solve_text(user)` 只取题面，反推每步最低入场库存，返回唯一字母、已解析账本和各项后续。`allocate.py` 对所有卡比对四项合法性、失败阶段、每个情形全部可行路径、费用与排名。`surface.py` 负责三套中文表面。
-- `audit/ledgers.jsonl` 和 `audit/counterfactual.jsonl` 为规范账本。材料轴 0、1、2。当前动作 0、1、2 按原队列排序，3 为撤退。assignment.csv 的四个索引字段按字符串读，每一位对应题面位置所用的规范索引。group 是事件标识。keys.jsonl 只供评分。contrast.csv、strata.csv 和 checks.json 提供可行性、翻转和分层稽核。
-- `audit/policies.csv` 为每事件固定规则，policy_totals.csv 为合计。original 取当下合法且付得起的队列首项。latest 只在原选的确定早到后直接余量出现负值时，换成首个各项不负的当下合法正常项，否则保持。stale 用未更新账本做同样判断，over 将每项最低直接余量误设为 1。cheapest 只看当下成本，short 仅检查至下一单，reachable 取首个完全可达普通项，若没有则沿用原项。optimal 按完整目标解。规则可行性按确实存在的后续评价。规则并非被测端行为。
-- `audit/lock.csv` 比较当前时点已绑定与更早旧账绑定。`audit/pressure.csv` 是每事件三轴、两档额外需求的独立复算。多轴分别试验，不同时增加三种材料。不把这些需求提示给答题者。
-- 主版三臂平均题文字节约 1787、1942、1941。全包最长 2001 字节，按实际解码后 user 的 UTF-8 计。B 与 C 的附加行长度接近，但长度和表述并未完全配平。
+- `generate.py` creates the problems independently. `engine.py` evaluates each action in forward order. The function `solve_text(user)` in `independent.py` takes only the problem statement, works backward to find the minimum stock needed at the start of each step, and returns the unique answer letter, the parsed ledger, and the continuations for each option. For every card, `allocate.py` compares legality for all four options, the stage at which each fails, all feasible paths in each scenario, fees, and rankings. `surface.py` produces the three Chinese presentation variants.
+- `audit/ledgers.jsonl` and `audit/counterfactual.jsonl` contain the canonical ledgers. The material axes are 0, 1, and 2. Current actions 0, 1, and 2 follow the original queue order. Action 3 is withdrawal. Read the four index fields in `assignment.csv` as strings. Each digit gives the canonical index used at the corresponding position in the problem statement. `group` identifies the event. Use `keys.jsonl` only for scoring. `contrast.csv`, `strata.csv`, and `checks.json` provide audit data on feasibility, changes in the optimum, and stratification.
+- `audit/policies.csv` records the fixed rules for each event. `policy_totals.csv` gives the totals. `original` takes the first legal and affordable option in the queue. `latest` keeps that choice unless at least one component of the balance after guaranteed early arrivals is negative. Only then does it switch to the first currently legal regular option with all components nonnegative. `stale` applies the same check using the previous ledger. `over` incorrectly requires a minimum balance of 1 for each material at that point. `cheapest` considers only the current cost. `short` checks only through the next order. `reachable` takes the first regular option with a feasible continuation through the end, retaining the original choice if none exists. `optimal` solves the full objective. A rule's choice counts as feasible if a feasible continuation actually exists. These rules do not describe the behavior of the system under test.
+- `audit/lock.csv` compares locking in a choice at the current decision point with locking it in earlier on the previous ledger. `audit/pressure.csv` contains independent recalculations for each event across three material axes and two levels of additional demand. Each test increases demand for just one material. The respondent never sees these demands.
+- In the primary edition, the mean problem lengths for arms A, B, and C are approximately 1787, 1942, and 1941 bytes, respectively. The maximum across the full package is 2001 bytes. These lengths count the UTF-8 bytes of the decoded `user` string. The extra lines in B and C are similar in length, but neither their lengths nor their wording match exactly.
 
-## 离线复核
+## Offline verification
 
-在本目录执行，使用 Python 3.10 及以上，制作时为 CPython 3.14.3。跨版本伪随机实现若变化，以冻结文件和 manifest.json 散列为准。无需安装依赖。
+Run the following commands from this directory with Python 3.10 or later. The package was created with CPython 3.14.3. If pseudorandom implementations differ across versions, the frozen files and the hashes in `manifest.json` take precedence. No dependencies need to be installed.
 
 ```powershell
 python -I -B -S -X utf8 build.py --verify
 python -I -B -S -X utf8 test_f3.py
 ```
 
-`build.py --write` 仅补建缺失产物，遇到已有不同文件拒绝覆盖。复制全部根目录 Python 源码、README.md、PREREG.md 到一个空目录即可独立重建。工作区源副本可使用 result_dir.txt 指向存放产物的目录，发布包不带该定位文件。完整包根目录 manifest.json 给出程序、文档、题本和稽核文件的 SHA-256。检验规则详见 PREREG.md。
+`build.py --write` creates only missing artifacts and refuses to overwrite an existing file whose contents differ. To rebuild independently, copy all Python source files from the package root, `README.md`, and `PREREG.md` into an empty directory. A working copy of the source can use `result_dir.txt` to point to the artifact directory. The release package omits that file. The `manifest.json` file at the root of the full package lists the SHA-256 hashes of the programs, documents, request files, and audit files. See [PREREG.md](PREREG.md) for the statistical testing rules.

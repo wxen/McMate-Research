@@ -1,67 +1,69 @@
-# 有限资源课程离线复核表
+# Offline Verification Report for the Limited Resources Curriculum
 
-冻结版本为 `keep-or-use-v1`。所有数字均来自自编有限任务、程序穷举与合成接口测试。没有训练、模型作答或应用数据。默认规模用 `verify.py` 复算，最大规模用 `verify.py --max-size` 复算。
+[简体中文](REPORT.zh-CN.md)
 
-## 默认前缀
+The frozen version is `keep-or-use-v1`. All figures come from finite tasks designed for this curriculum, exhaustive enumeration by the verification programs, and synthetic interface tests. No model was trained or asked to answer questions. The verification used no application data. The default counts were recomputed with `verify.py` and the maximum counts with `verify.py --max-size`.
 
-|口径|训练|校准|
+## Default prefixes
+
+|Measure|Training|Calibration|
 |---|---:|---:|
-|教学对照组|4096|512|
-|实际题数|8192|1024|
-|每个因素的对照组|512|64|
-|每一侧每个正确字母|1024|128|
-|宽松侧眼前更贵仍值得用料的组|1024|128|
-|受压侧继续多用料将无法履约，另有常规解|2048|256|
-|受压侧仍能履约但多付代价|1536|192|
-|受压侧仅撤回可行|512|64|
-|有两个到货分支的题|4626|596|
-|最优首步在两个分支需要不同最优续行的题|1014|131|
-|撤回首笔被限制或付不起的题|2112|250|
-|撤回首笔能执行但后续不够的题|460|63|
-|存在委托范围限制的题|2344|324|
-|实际首步检查数|32768|4096|
-|首步、分支、调配、完工的笛卡尔积格数|461448|58320|
-|可行分支应对策略数|489196|62230|
-|最长用户输入的 UTF-8 字节数|1515|1513|
-|实际导出 JSONL 字节数|13311356|1610815|
+|Pairs of contrasting questions|4096|512|
+|Questions|8192|1024|
+|Pairs per factor|512|64|
+|Occurrences of each correct answer letter on each side of a pair|1024|128|
+|Pairs in which using more material is optimal in the less constrained case despite a higher immediate cost|1024|128|
+|Pairs in which using more material becomes infeasible in the more constrained case but another regular action works|2048|256|
+|Pairs in which using more material remains feasible in the more constrained case but costs more|1536|192|
+|Pairs in which only withdrawal is feasible in the more constrained case|512|64|
+|Questions with two possible delivery branches|4626|596|
+|Questions in which the optimal first action requires different optimal continuations in the two branches|1014|131|
+|Questions in which withdrawal is restricted or unaffordable at the first step|2112|250|
+|Questions in which withdrawal is possible at the first step but cannot meet all later commitments|460|63|
+|Questions with restrictions on the scope of authorization|2344|324|
+|First actions checked|32768|4096|
+|Combinations in the Cartesian product of first actions, branches, reallocation rows, and completion rows|461448|58320|
+|Feasible policies for responding to the branches|489196|62230|
+|Longest user input in UTF-8 bytes|1515|1513|
+|Bytes in the exported JSONL stream|13311356|1610815|
 
-四个首步全部检查。笛卡尔积格数包含首步已被排除的组合，这些组合无需再逐个结算。可行策略是给定首步后为每个分支各挑一条合格续行。两集合共复核 551426 个可行策略。正向和反向的分支可行表、费用及目标值完全一致。
+The verifier checks all four first actions. The Cartesian product includes combinations whose first action has already been ruled out. Those combinations require no further individual calculations. A feasible policy specifies one valid continuation for each branch after committing to a first action. The verifier checked 551426 feasible policies across the two splits. The forward and backward calculations agreed exactly on the feasible continuations in each branch, the fees, and the objective values.
 
-## 损益与简单策略
+## Gains, losses, and simple strategies
 
-|严格可比的两项常规动作|组数|最小损失|中位损失|最大损失|合计损失|
+|Comparison between two regular actions with a strict cost difference|Pairs|Minimum loss|Median loss|Maximum loss|Total loss|
 |---|---:|---:|---:|---:|---:|
-|训练，宽松侧过度留料|4096|1|4|19|18482|
-|训练，受压侧高价补救|1536|1|5|15|8185|
-|校准，宽松侧过度留料|512|1|4|20|2401|
-|校准，受压侧高价补救|192|1|5|16|990|
+|Training, reserving too much in the less constrained case|4096|1|4|19|18482|
+|Training, costly recovery in the more constrained case|1536|1|5|15|8185|
+|Calibration, reserving too much in the less constrained case|512|1|4|20|2401|
+|Calibration, costly recovery in the more constrained case|192|1|5|16|990|
 
-每项损失均为最坏分支的最小总成本差。无法完成的动作单列，不分配任意罚分。宽松侧用实际可行的留料常规方案对照正常用料方案，即便另一侧最后只能撤回也保持这一口径。
+For each action, take the minimum total cost in each branch and then the maximum of those minima. The loss is the difference between the two actions on this measure. The report lists infeasible actions separately without assigning an arbitrary penalty. In the less constrained case, the comparison uses a feasible regular action that reserves more material and the regular action that uses more of it. The same comparison applies even when withdrawal is the only feasible choice in the other question.
 
-若只在当前可执行的常规项目里选眼前费用加工时最低者，训练有 8054 题首步唯一，其中严格命中 3810 题，全体 8192 题中即便把并列中含正解都算对也只有 3888 题。校准分别为 1008、483 和 493，分母 1024。这个基准只检查一种短视规则，不能代表实际学习效果。
+The simple strategy chooses the regular project with the lowest immediate sum of fees and labor hours among those executable now. In training, 8054 questions had a unique cheapest first action, and that action was correct in 3810 of them. Across all 8192 training questions, the strategy scored only 3888 correct answers even when every tie that included the correct answer counted as a hit. The corresponding calibration counts were 1008, 483, and 493 across 1024 questions. This baseline tests a single short-sighted rule. It cannot establish how much a model learns.
 
-## 独立性
+## Independence
 
-|规范指纹|原始评测的不同键|训练不同键|校准不同键|训练∩校准|训练∩评测|校准∩评测|
+|Canonical fingerprint|Distinct keys in the original evaluation|Distinct training keys|Distinct calibration keys|Training ∩ calibration|Training ∩ evaluation|Calibration ∩ evaluation|
 |---|---:|---:|---:|---:|---:|---:|
-|余额约束|192|8192|1024|0|0|0|
-|常规材料结构|84|4096|512|0|0|0|
-|后续材料结构|188|4096|512|0|0|0|
-|可行成本谱|166|8192|1024|0|0|0|
+|Balance constraints|192|8192|1024|0|0|0|
+|Material requirements of regular first actions|84|4096|512|0|0|0|
+|Material requirements of subsequent actions|188|4096|512|0|0|0|
+|Feasible cost spectra|166|8192|1024|0|0|0|
 
-每组内部恰有一个菜单结构和一个后续材料结构。两侧的余额约束和实际可行成本谱都不同。训练与校准的用户文本字节摘要也无交集。原评测只使用物理生成规则复查，不读取原题作答。
+Each pair has exactly one menu structure and one material structure for subsequent actions. Its two questions differ in both their balance constraints and their feasible cost spectra. No byte digest of a user input appears in both training and calibration. The check against the original evaluation used only the rules that generate the underlying physical events and read no responses to the original questions.
 
-默认构造共尝试 15051 组。其中 8727 组未形成所需严格对照，3 组被粗等价检查剔除，1713 组发生重复而被拒绝，最终接受 4608 组。对原评测命中菜单键 270 次、成本谱键 200 次，对已接受的教学组分别为 1084 和 284 次。一次候选可同时命中多项，不能将这些命中次数相加当成拒绝组数。
+The default run attempted 15051 candidate pairs. Of these, 8727 failed to produce the required strict contrast, 3 failed the coarse equivalence check, and 1713 were rejected as duplicates. The generator accepted 4608 pairs. Against the original evaluation, the menu fingerprint matched 270 times and the cost spectrum fingerprint matched 200 times. Against previously accepted curriculum pairs, the corresponding counts were 1084 and 284. One candidate can match several fingerprints, so adding the match counts does not give the number of rejected pairs.
 
-最大前缀重新检查训练 8192 组、校准 1024 组，共 18432 题，三方四类交集仍全部为零。所有检验只覆盖定义的等价类。防重规则不等于统计独立或消除题型偏好。
+Verification of the maximum prefixes covered 8192 training pairs and 1024 calibration pairs, totaling 18432 questions. All pairwise intersections among the three sets remained empty for all four fingerprint types. These checks cover only the defined equivalence classes. Duplicate exclusion neither establishes statistical independence nor eliminates biases toward particular question types.
 
-## 重建记录
+## Reproduction record
 
-默认训练流和校准流通过真实命令行管道逐行计算摘要，与独立审计记录逐字节摘要相符。正式数据无需随仓库存放。冻结解释器为 CPython 3.14.3，本次默认审计进程峰值工作集约 32 MiB，最大前缀约 42 MiB。不同系统和解释器的内存与耗时会变化。
+The default training and calibration streams were hashed line by line through the actual command-line pipeline. The digests of the exported bytes matched those in the independent audit record exactly. The full datasets need not be stored in the repository. The frozen interpreter was CPython 3.14.3. The audit process had a peak working set of approximately 32 MiB for the default prefixes and 42 MiB for the maximum prefixes. Memory use and runtime vary by system and interpreter.
 
-|数据|SHA-256|
+|Data|SHA-256|
 |---|---|
-|默认训练|`ebcfeb53472deaf1d60966627794cbd2ebaa0407fb50b486718fbfab3374ef38`|
-|默认校准|`9c4e1739fabf918027e0155192e57dca3d62dd4f0c20537c91f6d15a9f4e6a46`|
+|Default training stream|`ebcfeb53472deaf1d60966627794cbd2ebaa0407fb50b486718fbfab3374ef38`|
+|Default calibration stream|`9c4e1739fabf918027e0155192e57dca3d62dd4f0c20537c91f6d15a9f4e6a46`|
 
-`test_teach.py` 有 20 项测试，包含账本边界、同分拒绝、伪造最优解、成对反例、144 种资源与首步排列、四类碰撞注入、微型样本、校准缺失和混集拒绝。`reference.py` 在审定版本的相邻生成源码上另行核对原始排除表。普通生成与单测均不要求原始评测包。
+The 20 tests in `test_teach.py` cover ledger boundaries, rejection of ties, fabricated optimal solutions, paired counterexamples, 144 permutations of materials and first actions, injected collisions for all four fingerprint types, miniature samples, missing calibration responses, and rejection of records from mixed splits. `reference.py` separately checks the original exclusion table against the approved versions of the adjacent generator sources. Routine generation and unit tests require no original evaluation package.

@@ -1,46 +1,24 @@
 # McMate Research
 
-游戏智能体在资源有限、地点受限、操作会消耗已有物品时，怎样选出真正有用的下一步？
+[简体中文](README.zh-CN.md) · [Data card](DATA_CARD.md) · [License](LICENSE) · [GitHub](https://github.com/wxen/McMate-Research) · [Gitee](https://gitee.com/fruit-whisperer/mcmate-research)
 
-本仓库提供可在本地运行的评测程序、输入数据和核验工具。每个数据系列各有证据边界。商业应用、游戏 Mod 和它们的源码不在仓库内。
+When should a game agent change its decision? These benchmarks pair situations that differ in one relevant condition. The agent might need to save material for a later commitment, reconsider a route after a receipt expires, or notice that one object now blocks a target. Each task has a programmatic solution and an offline check.
 
-[English](README.en.md) · [数据卡](DATA_CARD.md) · [许可全文](LICENSE) · [GitHub](https://github.com/wxen/McMate-Research) · [Gitee](https://gitee.com/fruit-whisperer/mcmate-research)
+## Choose a starting point
 
-## v0.3.0　几何感知与反事实对照
+| Goal | Start here | Unit of evidence |
+| --- | --- | --- |
+| Train a four-choice model | [Course](course/README.md) and [generator](f3_train/README.md) | 8,192 supervised examples in 4,096 pairs, plus 1,024 separate calibration inputs |
+| Test inventory commitments | [F3](f3/README.md) and [analysis plan in English](f3/PREREG.en.md) | 192 events, each with nine presentations |
+| Test routing and stale information | [F4](f4/README.md) and [analysis plan in English](f4/PREREG.en.md) | 192 events, each with nine presentations |
+| Test a sequence of actions | [Closed resource flows](flow/README.md) | 24 puzzles in six families, each run under two conditions |
+| Test what a change in geometry reveals | [Geometry](geometry/README.md), [eight views](geometry/ray_equiv/README.md) and [linear probes](geometry/linear/README.md) | 576 training pairs and 288 held-out pairs |
 
-[几何实验](geometry/README.md)新增 864 对题目。只改动一个对象的几何信息，要求算法对同一对中的两个场景都判断正确。配套的[八视图评估](geometry/ray_equiv/README.md)和[线性读出复现](geometry/linear/README.md)可以检验原样高分是否依赖绝对尺度或遮挡位置。
+These are synthetic tasks. Their scores measure behavior under the stated rules. An end-to-end survival claim needs separate evidence from an actual game. The commercial application, game mod, private source code and game assets are outside this release.
 
-在仓库根目录运行 `python -I -B -S -X utf8 geometry/check.py --full`。需要 Python 3.11 或更新版本，仅用标准库。测试在本地重建和核验数据。额外的 432 组位置对照只用于错误诊断。
+## Reproduce a result
 
-## 四选一的训练与独立评测
-
-训练题给出两种代价。现在把料用完，可能无法完成下一笔承诺。预留太多，也会让这笔任务付出额外成本。每组两行共享菜单，只改变一个条件。可以用这两行检查模型是否根据证据改变选择。
-
-| 系列 | 规模 | 用途 |
-|---|---:|---|
-| [离线教学语料](course/README.md) | 8,192 条训练题，1,024 条校准题 | 直接读取 JSONL，监督标签由程序穷举得到 |
-| [生成与核验程序](f3_train/README.md) | 8 类对照，默认 4,096 个训练组 | 重建训练流，核对每条解和集合间的重合 |
-| [F3 库存履约](f3/README.md) | 192 个事件，1,728 个独立输入 | 比较无补充、一般提醒与列出余量三种呈现 |
-| [F4 路径判断](f4/README.md) | 192 个事件，1,728 个独立输入 | 研究跨层、折返、旧回执和未结算动作 |
-
-**训练只读 `course/train/part-*.jsonl`。** 两组评测各有三种条件和三个版本，九份呈现共享同一底层事件。主比较在各自的预注册中固定，重写题面不能扩大样本量。校准分片与训练分片的格式不同。请从[训练说明](course/README.md)开始。
-
-## 闭合资源流
-
-以井下采集为例，离开井底需要垫高。用刚采来的石料会消耗目标物品，用土又可能需要多次采集。哪条路径能在期限内同时满足库存和地点要求？每一步只给出当前可执行的动作，选择后环境更新，下一步的可用动作和排列也可能变化。
-
-| 内容 | 数量 | 核验方法 |
-|---|---:|---|
-| 场景与条件 | 6 类、24 题、48 条配对任务 | 同题 A/B 交替先后，规则与初始状态相同 |
-| 唯一状态 | 3,014 | 按题目、地点和规范化库存去重 |
-| 有向转移 | 6,064 | 独立计算每条规则消耗、产出、清空与移动 |
-| 未达标且存在解 | 1,569 | 正向与反向广度优先搜索核对最短距离 |
-| 已达标 | 103 | 地点和全部物品要求同时满足 |
-| 无法达标 | 1,342 | 穷尽可达子图后仍无满足目标的状态 |
-
-### 快速复现
-
-仅需 Python 3.10 或更新版本。以下命令在仓库根目录执行，不联网，不需要游戏、显卡或 API 凭据。
+Run the examples from the repository root with Python 3.11 or later. They use the standard library and work offline on a CPU. The flow examples also support Python 3.10.
 
 ```sh
 python -I -B -X utf8 verify.py
@@ -49,22 +27,33 @@ python -I -B -X utf8 flow/flow.py step shaft0 A
 python -I -B -X utf8 flow/flow.py step shaft0 A A
 ```
 
-前两条分别核对文件和规则。第三条取得首题，第四条是假设首步选了 A 后的下一题。最后一个位置可传入累计字母，例如 `AC`。模型每次只看返回对象中的 `system` 和 `question`，不得把题号、历史正确率、参考标签或两组答题记录拼进输入。
+The first two commands check the file manifest and the flow rules. The last two show a starting question and the next question after choosing A. Pass the cumulative action letters as the last argument for longer trajectories. Give the model only the returned `system` and `question` fields. Reserve the output of `python -I -B -X utf8 flow/flow.py labels` for offline audits.
+
+The flow tasks cover ascent, crafting, fuel allocation, caching, conversion and water collection. Condition B adds the immediate item deficits after each choice. Travel costs and future commitments still require planning. The graph contains 3,014 case-specific states and 6,064 directed transitions. Among the states, 103 already satisfy the goal, 1,569 can still reach it and 1,342 cannot.
+
+### Geometry and occlusion
 
 ```sh
-python -I -B -X utf8 flow/flow.py labels
+python -I -B -S -X utf8 geometry/check.py --full
 ```
 
-该命令向标准输出逐行写入精确参考答案，用于离线核验。[使用说明](flow/README.md)解释分支终止、费用口径、状态去重、标签和偏差。**这批题属于原创合成评测，不能由它推出真实游戏通关率。** 如果用公开题目或标签训练，请明确报告训练暴露，并使用新规则族另测。
+This check verifies six shards, tests invariance across eight views and reproduces three linear probes. A pair scores only when both observations are classified correctly. Adding five precomputed occlusion flags increased accuracy from 84 to 226 of 288 held-out pairs. Both probes missed all 48 joint-occlusion pairs. The [432 four-way controls](geometry/center/README.md) help explain the failure and stay out of training and model selection.
 
-## 使用与分享
+## Keep training and evaluation separate
 
-非商业实验、开发、微调、闭源集成和免费演示可按[非商业研究许可](LICENSE)进行，无须回传源码、修改、训练结果或权重。免费再分发时随附许可，保留必要声明，简要说明改动。商业用途须另获书面许可。本项目使用自定义非商业条款，按 [OSI 定义第 6 条](https://opensource.org/osd)不属于 OSI 开源软件。
+- **Load only `course/train/part-*.jsonl` for supervised training.** The calibration split uses a different schema. The [training guide](f3_train/TRAINING.md) and [independence checks](f3_train/INDEPENDENCE.md) explain how pairs and overlap checks work.
+- Each of F3 and F4 has three conditions and three surface variants per event, for 1,728 requests per suite. Present one request at a time. Group all nine presentations by event for statistical analysis. The original [F3](f3/PREREG.md) and [F4](f4/PREREG.md) preregistrations define the primary comparisons.
+- The questions retain their original language. Translating or rewriting an input changes the measurement. Public reference answers and audit files can expose the evaluation set. Disclose any such exposure and use independent held-out tasks for subsequent claims.
 
-## 商业许可
+## Use and redistribution
 
-如计划销售、收费托管、提供付费 API 或用于商业研发，可通过 [GitHub 议题](https://github.com/wxen/McMate-Research/issues) 或 [Gitee 议题](https://gitee.com/fruit-whisperer/mcmate-research/issues) 联系维护者。请只说明拟使用的系列、版本和大致用途，不要发布个人信息、凭据或商业秘密。提交申请不构成授权。
+The [McMate Noncommercial Research License](LICENSE) permits noncommercial development, training, closed-source integration, demonstrations and free redistribution subject to its terms. You can keep your source, modifications and trained weights private. When redistributing covered material, include the license, keep attribution and required notices, and identify your changes. The license restricts commercial use, so the project falls outside the [OSI Open Source Definition](https://opensource.org/osd).
 
-## 引用
+<a name="商业许可"></a>
+## Commercial licensing
 
-McMate 项目作者（wxen），《McMate Research》，对应数据系列、标签和提交哈希见两个镜像的 Git 记录。报告分数时请标注数据版本、推理设置、完成率及分母、提前终止规则和训练暴露情况。
+For commercial development, sales, paid hosting or paid APIs, obtain separate written permission before using the covered material. Open an inquiry on [GitHub](https://github.com/wxen/McMate-Research/issues) or [Gitee](https://gitee.com/fruit-whisperer/mcmate-research/issues). Include the dataset, version and general use case. Keep personal information, credentials and business secrets private. An inquiry alone grants no permission.
+
+## Cite and contribute
+
+Cite wxen, *McMate Research*, with the dataset, Git tag and commit. Report inference settings, completion rate, denominators, early stopping rules and exposure to training material. See [Contributing](CONTRIBUTING.md) for the repository language policy and verification procedure.

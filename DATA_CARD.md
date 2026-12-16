@@ -1,66 +1,68 @@
-# 数据卡
+# Data Card
 
-## v0.3.0 新增范围
+[简体中文](DATA_CARD.zh-CN.md)
 
-本版新增的 [geometry](geometry/README.md) 由 McMate 项目作者提供，GitHub 账号 wxen，Gitee 账号 fruit-whisperer。自编生成器、配对编排、数值分片、原创文档、实验和测试中有权许可的部分适用仓库 [LICENSE](LICENSE)。单项事实和数学方法按许可第一条处理。较早的数据系列未重新切分。下列数据均为程序生成的整数几何，不含外部模型回答或真实玩家内容。
+## Additions in v0.3.0
 
-| 资料 | 数量 | 可用范围 |
+The author of the McMate project (wxen on GitHub, fruit-whisperer on Gitee) contributed [geometry](geometry/README.md) in this release. The repository [LICENSE](LICENSE) applies to the original generator, the pairing scheme, the numerical data shards, the original documentation, the experiments, and the tests to the extent that the author holds the rights to license them. The first clause of the license addresses individual facts and mathematical methods. The splits for earlier data series remain unchanged. All entries in the following table use programmatically generated integer geometry. They contain no responses from external models or content from real players.
+
+| Material | Quantity | Uses and limits |
 |---|---:|---|
-| `geometry/data/train-*` | 4 × 288 行，576 对 | 单题训练、配对训练及几何算法开发 |
-| `geometry/data/holdout-*` | 2 × 288 行，288 对 | 一次性评测。公开固定题目不构成保密测试 |
-| `geometry/ray_equiv` | 每条观测对应八个视图 | 复用同一题检查等价变换，八份不能当独立样本 |
-| `geometry/center` | 432 组，每组四条 | 根据已观察到的失败定向设计。仅作解释，不用于拟合和选参 |
-| `geometry/linear` | 三个固定读出 | 从训练分片拟合，用留出题和解释对照复算性能 |
+| `geometry/data/train-*` | 4 × 288 rows, 576 pairs | Training on individual items or pairs and developing geometry algorithms |
+| `geometry/data/holdout-*` | 2 × 288 rows, 288 pairs | One-time evaluation. The fixed problems are public and cannot serve as a confidential test. |
+| `geometry/ray_equiv` | Eight views per observation | Reuse the same problem to check equivalent transformations. Do not count the eight views as independent samples. |
+| `geometry/center` | 432 groups of four records | Designed to investigate failures already observed. Use only for interpretation. Exclude these records from fitting and parameter selection. |
+| `geometry/linear` | Three fixed readouts | Fit on the training shards and recompute performance on the holdout problems and the controls designed to explain failures. |
 
-每行由相机、标记和三个闭盒组成。监督类别为 L、C、R 或 N，含义和手算验证见[目录说明](geometry/README.md)。训练与留出按不同干预划分。观测、答案与配对关系分文件提供。只向模型输入当前观测。公开的精确算法可以直接恢复真值，反事实伙伴也可能由批量输入推断。请先报告单题正确数和双端正确数，再分任务报告多视图联合结果。禁止把有现成遮挡输入的成绩解读成从画面学会三维感知。
+Each row describes a camera, a marker, and three closed boxes. The target class is L, C, R, or N. The [directory guide](geometry/README.md) explains the classes and shows how to verify them by hand. The training and holdout splits use different interventions. Observations, answers, and pairings are in separate files. Give the model only the current observation. The published exact algorithm can recover the ground truth directly. Batch inputs may also reveal which observations form counterfactual pairs. First report the number of correct individual answers and the number of pairs with both answers correct. Then report joint results across views for each task. Do not interpret scores on inputs that already specify occlusion as evidence that a model learned three-dimensional perception from images.
 
-## v0.2.0 新增范围
+## Additions in v0.2.0
 
-许可人为 McMate 项目作者，GitHub 账号 wxen，Gitee 账号 fruit-whisperer。本次新增的原创程序、题面与答案编排、分片、清单、文档及核验代码均按仓库 [LICENSE](LICENSE) 提供，版本标签和提交标识界定具体快照。v0.1.0 的闭合资源流保持原样。
+The licensor is the author of the McMate project (wxen on GitHub, fruit-whisperer on Gitee). The repository [LICENSE](LICENSE) covers the original programs, the arrangement of problems and answers, the shards, the manifests, the documentation, and the verification code added in this release. The version tag and commit identifier define the exact snapshot. Closed Resource Flow from v0.1.0 remains unchanged.
 
-| 目录 | 数据来源 | 用法和限制 |
+| Directory | Source | Uses and limits |
 |---|---|---|
-| [course](course/README.md) | 规则生成和精确求解。训练题 4,096 组，每组两行。校准题 512 组，每组两行 | 仅训练目录含可直接监督的 messages。校准题使用 id 和 user，答案留在生成与评分程序中 |
-| [f3_train](f3_train/README.md) | 自编应用场景、生成器、独立验证器、分布表和等价性排除表 | examples 是格式示例，可能与默认流重复。反馈内容仅作诊断，勿拼入训练行 |
-| [f3](f3/README.md) | 自编资源履约决策，12 层各 16 个事件 | 测量当前选择。对后续的可达性检查是求解器推演，无法证明模型实际完成了后续交付 |
-| [f4](f4/README.md) | 自编图和状态转移，6 个因素、两种敏感性及两个事实方向，每格 8 个事件 | 测量给定回执后的最优首步。不含视觉输入或连续移动控制 |
+| [course](course/README.md) | Generated from rules and solved exactly. Training contains 4,096 pairs and calibration contains 512 pairs, with two rows per pair. | Only the training directory contains `messages` ready for direct supervision. Calibration records contain `id` and `user`. The answers remain in the generation and scoring programs. |
+| [f3_train](f3_train/README.md) | Original application scenarios, generator, independent verifier, distribution tables, and tables documenting exclusions based on equivalence | The format examples in `examples` may duplicate records in the default stream. Use feedback only for diagnosis. Do not append it to training records. |
+| [f3](f3/README.md) | Original resource allocation decisions for meeting delivery commitments, with 12 strata of 16 events each | Measures the current choice. The solver projects whether subsequent deliveries remain feasible. This does not establish that the model actually completed those deliveries. |
+| [f4](f4/README.md) | Original graphs and state transitions covering 6 factors, two types of sensitivity, and two directions of change in the underlying fact, with 8 events per cell | Tests whether the model selects the optimal first move after receiving the event outcome. The tasks include no visual input or continuous movement control. |
 
-两个评测均为中文四选一，正确性按固定真值判定。每个事件在主版与两个复测版各有三种呈现。请使用事件级配对分析，避免把同一题的多种表述当成独立样本。严格得分将缺答与格式错误计错。建议同时分列无效、截断与传输故障，以及共同有效样本数和效应区间。
+Both evaluations use four-option questions in Chinese and score answers against fixed ground truth. The main version and both retest versions each present every event in three ways. Use paired analysis at the event level. Do not count different wordings of the same problem as independent samples. Strict scoring counts missing responses and format errors as incorrect. We recommend reporting invalid responses, truncations, and transmission failures separately, along with the number of samples with valid responses across all conditions being compared and interval estimates for the effects.
 
-教学、校准与 F3 参考事件的四类已定义指纹交集均为空。检查覆盖账目、未来可行性和菜单等不同粒度的等价表达，具体定义见[隔离说明](f3_train/INDEPENDENCE.md)。它不能排除语义近似或模型预训练已见相关材料的可能性。分割以生成事件为单位，重新抽样需保留配对，切分跨版本材料应重新查重。
+The teaching data, calibration data, and F3 reference events have no overlap under any of the four defined fingerprints. The checks cover equivalent representations at different levels of detail, including resource accounting, future feasibility, and menus. The [independence notes](f3_train/INDEPENDENCE.md) give the precise definitions. These checks cannot rule out semantic similarity or prior exposure to related material during model pretraining. The unit of splitting is the generated event. Keep pairs together when resampling and repeat the duplicate checks when splitting material across versions.
 
-本次发布不含玩家记录、游戏贴图、原始存档、在线模型生成结果、推理过程、私有程序源码或模型权重。所有结论限于题面规定的离散系统。真实生存能力和视觉感知需要单独试验。
+This release contains no player records, game textures, raw world saves, outputs from online models, reasoning traces, private source code, or model weights. All conclusions apply only to the discrete systems defined in the problems. Survival skills in an actual game and visual perception require separate experiments.
 
-## 首发范围
+## Initial release
 
-| 项 | 内容 |
+| Item | Details |
 |---|---|
-| 标识 | McMate Research v0.1.0，闭合资源流 1 |
-| 生效日 | 2026-12-15 |
-| 许可人 | McMate 项目作者，GitHub 账号 wxen，Gitee 账号 fruit-whisperer |
-| 许可 | [McMate 非商业研究许可 1.0](LICENSE)，中英双语 |
-| 覆盖内容 | 本版本清单内自有的评测程序、测试、题面与规则编排、可授权的参考标签表达、文档及其编排 |
-| 输入语言 | 简体中文 |
-| 数据文件 | [24 道题](flow/cases.jsonl) 和 [条件与出题顺序](flow/conditions.json) |
-| 参考标签 | 由 [flow.py](flow/flow.py) 在本地确定性计算 |
-| 使用环境 | 纯 Python，无游戏运行依赖，无远程调用 |
+| Identifier | McMate Research v0.1.0, Closed Resource Flow 1 |
+| Effective date | 2026-12-15 |
+| Licensor | The author of the McMate project (wxen on GitHub, fruit-whisperer on Gitee) |
+| License | [McMate Noncommercial Research License 1.0](LICENSE), in Chinese and English |
+| Coverage | The materials the project owns and lists in the release manifest, including evaluation programs, tests, the arrangement of problems and rules, licensable forms of the reference labels, and the documentation and its organization |
+| Input language | Simplified Chinese |
+| Data files | [24 problems](flow/cases.jsonl) and [conditions and presentation order](flow/conditions.json) |
+| Reference labels | Computed deterministically on the local machine by [flow.py](flow/flow.py) |
+| Runtime | Pure Python with no game runtime dependency or remote calls |
 
-本系列由项目为研究资源选择而编写。题目借鉴常见资源管理情境，数字、操作、成本和位置由本评测定义。选择仅依据明示条件计算。命题与参考答案独立于答题服务，文件中没有模型回复、用户输入、真实游戏画面、存档、个人信息、账号凭据或私有软件实现。作者账号仅用于标明许可和联络途径。
+The project created this series to study resource choices. The problems draw on familiar resource management situations. The evaluation defines the quantities, actions, costs, and locations. Choices are computed solely from the stated conditions. The problems and reference answers were developed independently of the service used to answer them. The files contain no model responses, user inputs, actual gameplay footage, saved games, personal information, account credentials, or private software implementations. The author’s account names serve only to identify the licensor and provide contact information.
 
-## 样本与标签
+## Samples and labels
 
-每道题从一个指定起点出发。题内状态按地点、物品名和正库存数构成。状态图保留一切规则允许的转移，包括完成后理论上可以继续执行的操作，目的在于检查规则闭合性。正式评分第一次满足目标即停止。步数上限不进入状态去重键，因此某些可解状态在特定历史下已经超时。参考表给出不限步数的距离及所有并列最优的首步。
+Each problem has a specified starting point. A state within a problem consists of the location, item names, and positive inventory counts. To check that the rules form a closed system, the state graph retains every transition the rules allow, including actions that could in principle follow completion. Official scoring stops as soon as the goal is met. The key used to deduplicate states excludes the step limit. Depending on the path taken, a solvable state may therefore have too few steps left to finish. The reference table gives distances without a step limit and lists every first move tied for optimality.
 
-六个规则族各含四个参数变体。两个展示条件共享场景和答案。48 条轨迹不代表 48 个独立世界，3,014 个状态也不能当作独立样本。若做统计推断，至少配对同题，另报告按规则族聚合结果。规则族只有六个，置信区间应谨慎解释。
+Each of the six rule families has four parameter variants. Both presentation conditions share the same scenarios and answers. The 48 trajectories do not represent 48 independent worlds, and the 3,014 states cannot be treated as independent samples. For statistical inference, pair the results for each problem at a minimum. Also report results aggregated by rule family. Interpret confidence intervals cautiously because there are only six families.
 
-## 训练与评估
+## Training and evaluation
 
-首发用途是检查多步选择、资源守恒、计划可达性和可解析性。题面、最短路与全部参考标签公开。使用这些内容进行非商业训练时，请按规则族切分，避免同题异序、同构变体和答案跨集合。若训练接触了本套试题，使用另外编写的未见规则族验证泛化。仓库没有隐藏测试集。
+The initial release assesses multistep decisions, resource conservation, plan feasibility, and response parseability. The problem statements, shortest paths, and all reference labels are public. For noncommercial training on these materials, split by rule family. Keep reordered versions of the same problem, isomorphic variants, and their answers from crossing split boundaries. If training included these problems, test generalization on newly written rule families the model has never seen. The repository has no hidden test set.
 
-## 限制
+## Limitations
 
-每步成本均为 1，环境完全可观测且确定，允许反复执行符合条件的操作。没有运动物理、视野、战斗、模型等待期间世界继续演化或同伴协作。库存差额可能诱发贪心。菜单排列、语言和严格单字母解析都会影响结果。分数不外推到真实游戏。
+Every step costs 1. The environment is fully observable and deterministic. An action can be repeated whenever its conditions are met. The environment has no movement physics, field of view, combat, or companion cooperation. The world stays fixed while the model responds. Inventory shortfalls may encourage greedy choices. Menu order, language, and strict single-letter parsing can all affect results. The scores do not generalize to actual gameplay.
 
-## 权利与版本
+## Rights and versions
 
-第三方游戏、模型、商标、平台以及应用本体不在许可范围内。独立事实和算法思想的使用边界见许可第 1、5 条。托管平台可依据其独立条款取得相应权利，参见 [GitHub 条款 D 节](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) 和 [Gitee 网站使用条款](https://gitee.com/terms)。请按版本标签核对 [SHA256SUMS](SHA256SUMS)。发现数据错误时，在仓库议题提供版本和题号即可，请勿张贴私有日志或访问凭据。
+The license excludes third-party games, models, trademarks, platforms, and the application itself. Clauses 1 and 5 of the license address the scope of use of individual facts and algorithmic ideas. Hosting platforms may acquire rights under their own terms. See [Section D of the GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) and the [Gitee Website Terms of Use](https://gitee.com/terms). Check [SHA256SUMS](SHA256SUMS) against the version tag. To report a data error, open an issue in the repository with the version and problem ID. Do not post private logs or access credentials.

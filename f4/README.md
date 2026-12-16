@@ -1,19 +1,21 @@
-# F4 双层投递图
+# F4 Two-Level Delivery Graph
 
-这是一个原创中文小图实验。它考察在有回返、失效站、跨层通道和未结算动作时，给出一行可独立复核的最新状态，能否让下一步选择更好。它只有图、回执、整数时间和四个按钮。全部场景由规则生成，无外部数据、联网逻辑、账户依赖或模型输出。
+[简体中文](README.zh-CN.md) · [Design](DESIGN.en.md) · [Analysis plan](PREREG.en.md) · [Audit report](REPORT.en.md)
 
-主版有 192 个事件，每个事件 A、B、C 三种呈现，共 576 题。另有两套等价复测，各 576 题。留作审计的单笔反事实不发给被测端。全部版本的统计单位始终是 192 个原事件。
+This original Chinese-language experiment uses small graphs to study decisions about what to do next. Routes can loop back, stations can run out of parcels, passages connect two levels, and some accepted actions never take effect. Does a single, independently verifiable line summarizing the current state improve the next decision? The task uses only a graph, action records, integer time, and four buttons. Rules generate every scenario. The package contains no external data, networking code, account dependencies, or model outputs.
 
-- `DESIGN.md` 说明因果问题、抽样、反例和求解证明。
-- `PREREG.md` 固定主对比、边界和推断口径。
-- `REPORT.md` 仅汇总离线求解与程序消融。
-- `public/main.jsonl`、`public/surface1.jsonl`、`public/surface2.jsonl` 每行只有 `id` 和 `user`。
-- `audit/keys.jsonl`、`audit/events.jsonl`、`audit/checks.json` 含分组或答案，只供本地稽核。
-- `manifest.json` 列出源码、文档、题本、键表的字节数和 SHA-256。外层另有 `SHA256SUMS.txt` 和可解压包 `f4-offline.zip`。
+The main edition contains 192 events. Each event appears in three arms, A, B, and C, for a total of 576 items. Two equivalent retest editions contain 576 items each. Each event has a counterfactual version that differs in one record. It is reserved for auditing and never shown to the system under test. The 192 original events remain the units of analysis across all editions.
 
-## 快速复核
+- [`DESIGN.md`](DESIGN.md) describes the causal question, sampling, counterexamples, and proofs behind the solvers.
+- [`PREREG.md`](PREREG.md) specifies the primary contrast, limits on interpretation, and rules for inference.
+- [`REPORT.md`](REPORT.md) covers only offline solutions and programmatic ablations.
+- Each line of `public/main.jsonl`, `public/surface1.jsonl`, and `public/surface2.jsonl` contains only `id` and `user`.
+- `audit/keys.jsonl`, `audit/events.jsonl`, and `audit/checks.json` contain group assignments or answers. Use them only for local audits.
+- `manifest.json` lists byte counts and SHA-256 hashes for the source files, documents, item sets, and answer keys. The outer distribution also includes `SHA256SUMS.txt` and the extractable archive `f4-offline.zip`.
 
-标准库，冻结解释器为 CPython 3.14.3。建议在干净的同版本解释器中运行，文本是 UTF-8、LF 无 BOM。解压后进入 `f4` 目录执行以下命令。第一条只在内存重建并对照，第二条运行自编单测。第三条仅在需要补全缺失产物时使用，不会覆盖不同文件。
+## Quick verification
+
+The package uses only the standard library. The frozen interpreter version is CPython 3.14.3. Use a clean interpreter of the same version if possible. Text files use UTF-8 with LF line endings and no BOM. After extraction, enter the `f4` directory. The first command rebuilds the files in memory and compares them with the release. The second runs the project's unit tests. Use the third only to restore missing artifacts. It refuses to overwrite files whose contents differ.
 
 ```powershell
 python -I -B -S -X utf8 build.py --verify
@@ -21,11 +23,11 @@ python -I -B -S -X utf8 test_f4.py
 python -I -B -S -X utf8 build.py --write
 ```
 
-只保留源码与三份手写说明也能重建。`build.py` 的 `FILES` 给出清单。单独运行该脚本不加选项只做内存计算并显示摘要。重建无需旧题本或答案。压缩包固定文件名、条目顺序、日期和权限，使用无压缩存储。提取的目录不要求包含外层压缩包与总散列表。受信散列需通过独立渠道保存，包内自校验不能证明来源。
+The source code and three manually written documents are sufficient to rebuild the package. See `FILES` in `build.py` for the list. Running the script without options performs the computation in memory and prints a summary. Rebuilding requires no previous item sets or answers. The archive uses fixed filenames, entry order, dates, and permissions. It stores files without compression. The extracted directory need not contain the outer archive or the overall checksum list. Keep an independent copy of the trusted hashes through a separate channel. Internal checks alone cannot establish the package's origin.
 
-## 接口约定
+## Interface
 
-下列代码只演示内存中的标准库程序基准，完全离线。在本目录下运行，若开启 Python 隔离模式需先把本目录加入模块搜索路径。
+This example shows how to run the programmatic baseline entirely offline and in memory using only the standard library. Run it from this directory. In Python's isolated mode, add this directory to the module search path first.
 
 ```python
 import sys
@@ -45,24 +47,26 @@ assert stats["n_events"] == 192 and stats["complete"]
 assert stats["by_edition"]["0"]["counts"]["C"]["correct"] == 192
 ```
 
-|函数|契约|
+| Function | Contract |
 |---|---|
-|`f4.iter_requests(edition=0)`|版次只接受整数 0、1、2。按固定顺序返回 576 个字典，盲码为 24 位小写十六进制。函数只查清单和所选题本。|
-|`f4.parse(raw)`|仅接受单键 JSON 对象，例如 `{"choice":"A"}`。允许 JSON 普通空白，值必须是未转义单个大写字母 A 至 D。失败返回 `None`。|
-|`f4.grade(uid, raw)`|返回 `id, valid, choice, correct`。未知盲码抛 `KeyError`。不会返回原文、答案键或臂别。|
-|`score.summarize(records, editions=(0,))`|接受可迭代的完整评分记录或只有 `id, choice` 的字典。无效格式须先转成 `None`。拒绝重复、伪造和跨版投递。缺失保留分母。|
-|`score.compare(left, right, edition=0)`|同版两个被测端的逐题分歧统计。两边都是规范化记录。各臂独立列出同对、单方对、同错、异错、不可用，共 192 个事件。|
-|`independent.program_choice(user)`|独立程序基准。只接收题面，忽略干预行，重放旧记录再穷举。该文件只依赖标准库，可单独取出。|
+| `f4.iter_requests(edition=0)` | Accepts only the integers 0, 1, and 2 as edition numbers. Yields 576 dictionaries in a fixed order. Each blind ID consists of 24 lowercase hexadecimal characters. The function reads only the manifest and the selected item set. |
+| `f4.parse(raw)` | Accepts only a JSON object with one key, such as `{"choice":"A"}`. Standard JSON whitespace is allowed. The value must be a single unescaped uppercase letter from A through D. Returns `None` on failure. |
+| `f4.grade(uid, raw)` | Returns `id, valid, choice, correct`. An unknown blind ID raises `KeyError`. The result excludes the original text, answer key, and arm assignment. |
+| `score.summarize(records, editions=(0,))` | Accepts an iterable of full grading records or dictionaries containing only `id, choice`. Normalize malformed responses to `None` first. The function rejects duplicates, fabricated scores, and submissions from the wrong edition. Missing responses remain in the denominator. |
+| `score.compare(left, right, edition=0)` | Compares two systems item by item within one edition. Both inputs must contain normalized records. For each arm, the function classifies all 192 events by outcome. It distinguishes cases where both systems are correct, only one is correct, both are wrong with the same choice, both are wrong with different choices, or the pair is unusable. |
+| `independent.program_choice(user)` | Runs the independent programmatic baseline. It receives only the item text, ignores the intervention line, replays the history, and performs an exhaustive search. The file uses only the standard library and can run on its own. |
 
-已有规范化 JSONL 时也可将其送入 `python -I -B -S -X utf8 score.py --stdin --editions 0` 的标准输入。代码不自动查找任何答卷。`--editions 0 1 2` 要求三个版本的盲码均使用对应题本，跨版推断按同一原事件配对。不要将原始作答或无关字段写入计分输入。
+If you already have normalized JSONL, you can pipe it to the standard input of `python -I -B -S -X utf8 score.py --stdin --editions 0`. The code never searches for response files automatically. With `--editions 0 1 2`, the blind IDs for each edition must match its item set. Inference across editions pairs observations by original event. Keep raw responses and unrelated fields out of the scoring input.
 
-## 如何隔离作答与评分
+## Separate response collection from scoring
 
-1. 固定版本、设置、请求预算和运行顺序，只把该题 `user` 交给被测者。每题独立、无对话历史、无额外说明、无工具。保留字节和换行，不在题面拼接盲码。
-2. 单独的管理端保管盲码与键表。不得让被测端看到其他臂、其他版本、题本路径、生成种子、解题程序或评分信息。盲码可重建，作用是隐藏分组，并不提供密码学保密。
-3. 一个盲码只接受一次作答。使用主版前先冻结分析，复测保留到预定阶段。程序基准只需一题文本。闭卷模型、允许编程的条件和程序基准应分栏。
-4. `by_edition["0"]["contrasts"]["C-B"]["correct"]` 为主对比。`by_change` 细分翻转与稳定。`by_cell` 为 24 个小格。`paired` 报共同有效、得失、异错和额外耗时。完整三版另看 `clustered` 及 `same_underlying_route`，后者的分母见 `complete_route_groups`。
+1. Fix the edition, settings, request budget, and run order. Send only the current item's `user` field to the system under test. Present each item independently, without conversation history, extra instructions, or tools. Preserve the bytes and line breaks. Do not include the blind ID in the prompt.
+2. Keep blind IDs and answer keys with a separate administrator. Do not expose other arms, other editions, item file paths, generation seeds, solvers, or scoring information to the system under test. Blind IDs can be reconstructed. They conceal group assignments but offer no cryptographic secrecy.
+3. Accept only one response per blind ID. Freeze the analysis before using the main edition and reserve the retests for the planned stage. The programmatic baseline requires only the text of one item at a time. Report closed-book models, conditions that allow programming, and the programmatic baseline in separate columns.
+4. The primary contrast is `by_edition["0"]["contrasts"]["C-B"]["correct"]`. The `by_change` section separates events where the optimal first action changes under the counterfactual from those where it stays the same. The `by_cell` section covers 24 cells. The `paired` section reports jointly valid responses, gains and harms, different wrong choices, and excess time. When all three editions are complete, also inspect `clustered` and `same_underlying_route`. The denominator for the latter is in `complete_route_groups`.
 
-## 工程边界
+## Implementation and scope
 
-`scenes.py` 抽样，`route.py` 重放与正向最短路，`cards.py` 负责表面与平衡，`independent.py` 从题面重建并穷举，`horizon.py` 另用绝对时刻校验。`audit.py` 打乱、配对和计算程序对照，`report.py` 绘制静态中文表。`test_f4.py` 使用合成索引与负控，不读取历史作答。发布者可把解压目录独立迁移。包不包含本地开发路径，默认从脚本所在目录读文件。
+`scenes.py` samples events. `route.py` replays the history and solves the forward shortest-path problem. `cards.py` controls presentation and balancing. `independent.py` reconstructs each problem from the prompt and searches exhaustively. `horizon.py` checks the solutions separately using absolute time. `audit.py` shuffles and pairs items and computes the programmatic comparisons. `report.py` renders static tables in Chinese. `test_f4.py` uses synthetic indices and negative controls without reading past responses.
+
+Publishers can move the extracted directory as a self-contained package. It contains no local development paths. By default, scripts read files relative to their own directory.

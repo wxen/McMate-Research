@@ -1,45 +1,47 @@
 # ray_pairs
 
-一个可离线重建的透视几何配对实验。每题给出一台相机、一个五点标记和三个闭长方体。每对只改变一个对象的几何量，正确类别随之改变。实验可以检查算法是否区分投影方向、前后深度、遮挡并集和视锥裁剪。
+[简体中文](README.zh-CN.md)
 
-**先看双端命中。** 每对的两端都答对才得一分。四个类别严格均衡，恒答同一类别能答对四分之一的单题，双端命中恒为零。
+You can rebuild this paired experiment in perspective geometry offline. Each problem specifies a camera, a five-point marker, and three closed rectangular boxes. Within each pair, changing the geometry of just one object changes the correct label. The experiment tests how algorithms handle projected direction, relative depth, the union of occlusions, and clipping by the view frustum.
 
-## 随附的可复现实验
+**Start with pair accuracy.** A pair earns one point only if both predictions are correct. The four classes are exactly balanced. A predictor that always returns the same class gets one quarter of individual observations right and never gets a pair right.
 
-在本目录用 Python 3.11 或更新的版本执行 `python -I -B -S -X utf8 check.py`，可逐字节核对六份分片并重审分区。加 `--full` 会运行全部测试、几何参照解、八视图对照和三种线性读出。依赖仅有标准库。评估目录保持只读，重建时另选空目录。
+## Reproducible experiments
 
-| 材料 | 作用 |
+With Python 3.11 or later, run `python -I -B -S -X utf8 check.py` from this directory to verify all six shards byte for byte and repeat the split audit. Add `--full` to run the complete test suite, the reference geometry solvers, the eight-view comparison, and three linear readouts. Only the standard library is required. Keep the evaluation directory read-only and use a separate empty directory for reconstruction.
+
+| Material | Purpose |
 |---|---|
-| [训练分片示例](data/train-00/manifest.json) · [留出分片示例](data/holdout-00/manifest.json) | 每片 288 行。观测、答案和配对表拆分。仅四份训练分片参与拟合 |
-| [多视图验收](ray_equiv/README.md) | 镜像、换单位与六种盒序，用八个视图共同排除部分数值捷径 |
-| [冻结后的线性读出](linear/README.md) | 观察原始坐标、相机投影和已计算的遮挡信息能支持哪些判别 |
-| [共同遮挡反例](center/README.md) | 独立重建 432 组四格对照，检查遮挡位置与数量的作用 |
+| [Sample training shard](data/train-00/manifest.json) · [Sample holdout shard](data/holdout-00/manifest.json) | Each shard contains 288 rows. Observations, labels, and pairing information are stored separately. Only the four training shards are used for fitting. |
+| [Multi-view checks](ray_equiv/README.md) | Eight views combine reflection, a change of units, and the six box orders to rule out some numerical shortcuts. |
+| [Frozen linear readouts](linear/README.md) | Test which distinctions a linear readout can make from raw coordinates, camera projections, and precomputed occlusion information. |
+| [Counterexamples with multiple occluders](center/README.md) | Independently reconstruct 432 groups of four conditions to test how the location and number of occluded points affect predictions. |
 
-### 如何读分数
+### How to read the scores
 
-1. 主任务的单个留出对有两条观测。两条都答对才算命中一对。不能把行号、分片号、反事实伙伴或配对表传给答题函数。配对信息能从整批数值的相似性中恢复，发布包适合可重现研究。独立测评应重新生成未公开任务，并在外部隔离单条答题进程。
-2. 一个只利用绝对数值尺度的模板也能在原样留出中达到 288/288 对。长度单位乘二以后，同一模板只剩 87/288。请同时报告换单位及多视图联合成绩。
-3. 给定程序算出的五个遮挡位，线性读出在原样上命中 226/288 对，比仅给投影信息多 142 对。按方向、深度、联合遮挡和边缘分解，差值分别为 +96、+48、0、−2。联合遮挡的 48 对仍全部失败。几何求交计算在输入阶段完成，这些结果不能证明模型从原始几何中学会了求交。
-4. 为解释失败，额外构造了 432 组四格。中心是否被遮挡与被挡点数交叉变化。冻结的增强读出答对 1,296/1,728 行，却没有一组能四格全对。两点层从遮住侧点改为遮住中心后，432 组全部从误判不可见变为正确方位。该对照在观察原错误后设计，属于解释性测试。不能用来挑选权重。
+1. Each holdout pair in the main task contains two observations. Both predictions must be correct for the pair to count. Never give the prediction function a row number, a shard number, the counterfactual partner, or the pairing table. Numerical similarities across a batch can reveal which observations form pairs. The published package supports reproducible research. For an independent evaluation, generate new, unpublished problems. Use external process isolation to restrict the predictor to a single observation at a time.
+2. A template that uses only the absolute scale of the numbers can score 288/288 pairs on the original holdout. When the unit of length is doubled, the same template scores only 87/288. Report both the score after changing units and the joint score across views.
+3. With five occlusion bits computed by the program, the linear readout gets 226/288 pairs correct on the original observations, a gain of 142 pairs over projections alone. The differences are +96 for direction, +48 for depth, 0 for joint occlusion, and −2 for edge cases. The readout still fails on all 48 joint occlusion pairs. The input pipeline already computes geometric intersections, so these results cannot establish that the model learned to compute intersections from raw geometry.
+4. To investigate these errors, we constructed another 432 groups, each with four conditions that vary whether the center is occluded and how many points are occluded. The frozen readout with the additional features classifies 1,296/1,728 rows correctly but never gets all four conditions in a group right. When two points are occluded, moving the occlusion from a side point to the center changes the prediction from an incorrect “invisible” label to the correct direction in all 432 groups. We designed this explanatory test after examining the original errors. Do not use it to select weights.
 
-本任务不包含像素、自然图像或真实游戏进度。对照结果不能用来评价游戏通关能力。
+The task contains no pixels, natural images, or records of actual game progress. These comparisons cannot assess the ability to complete a game.
 
-## 快速复现
+## Quick reproduction
 
-要求 Python 3.10 或更新版本，只依赖标准库。进入包含本说明的目录，使用独立 Python 进程。无需安装包。以下两条命令均在内存中完成。
+These commands require Python 3.10 or later and use only the standard library. Run them from the directory containing this README in separate Python processes. No package installation is needed. Both commands run entirely in memory.
 
 ~~~shell
 python -B -S -X utf8 -m ray_pairs check
 python -B -S -X utf8 -m unittest discover -s tests -v
 ~~~
 
-`check` 从两份空登记表开始，各重建全部六个分片一次。两路几何解有一处不同、跨对复用规范几何、分区操作重叠或版本摘要漂移都会中止。根摘要由六份清单的 SHA-256 小写十六进制串依次拼接，再对 ASCII 字节取 SHA-256。顺序为训练 0 至 3、留出 0 至 1。
+`check` starts with two empty registries and rebuilds all six shards once with each registry. It stops if the two geometry solvers disagree on any observation, if distinct pairs reuse canonical geometry, if interventions overlap across splits, or if a digest differs from the one fixed for this version. To compute the root digest, concatenate the lowercase hexadecimal SHA-256 digests of the six manifests in order, then take the SHA-256 of the resulting ASCII bytes. Use training shards 0 through 3 followed by holdout shards 0 through 1.
 
-`ray-pairs/1` 的根摘要为 `2f909d317887562a03623ef1a61ef281d75236bcc424491c4f93307432e90bbc`。
+The root digest for `ray-pairs/1` is `2f909d317887562a03623ef1a61ef281d75236bcc424491c4f93307432e90bbc`.
 
-### 导出和核对
+### Export and verification
 
-只有 `build` 显式创建目录。末项必须是尚不存在的目录，父目录须已存在。以下命令可逐条独立运行。生成留出分片时会在内存重演先前的分片以恢复去重登记，不读取其他分片目录。生成训练分片时不生成留出题。
+Only `build` explicitly creates a directory. Its final argument must name a directory that does not yet exist, and the parent directory must already exist. Each command below can run independently. When building a holdout shard, the generator replays earlier shards in memory to reconstruct the deduplication registry without reading other shard directories. Building a training shard generates no holdout problems.
 
 ~~~shell
 python -B -S -X utf8 -m ray_pairs build train 0 train-00
@@ -52,31 +54,31 @@ python -B -S -X utf8 -m ray_pairs verify train 0 train-00
 python -B -S -X utf8 -m ray_pairs verify holdout 0 holdout-00
 ~~~
 
-`verify` 用命令行声明的分区与序号本地重建，核对固定版本摘要、文件集合、字节长度和逐字节内容。外部清单不能指定读取路径、生成规则或种子。缺少文件、附加文件或混用分片均会被拒收。篡改数据后同步替换摘要也无法通过校验。写出中断时不要使用残缺目录。内容相同的副本无法单凭摘要追溯作者，校验也不证明授权。
+`verify` rebuilds the shard locally from the split and index specified on the command line. It checks the pinned version digest, the set of files, their byte lengths, and their contents byte for byte. An external manifest cannot specify paths to read, generation rules, or seeds. Verification rejects missing files, extra files, and files mixed across shards. Replacing the digests along with altered data cannot make verification succeed. If a write is interrupted, do not use the incomplete directory. A digest alone cannot establish the authorship of identical copies, and successful verification does not prove authorization.
 
-只需单条字节流时可以执行 `python -B -S -X utf8 -m ray_pairs emit train 0 observations.jsonl`。使用二进制管道消费，避免文本工具改写编码或换行。
+For a single byte stream, run `python -B -S -X utf8 -m ray_pairs emit train 0 observations.jsonl`. Read it through a binary pipe so text tools cannot change the encoding or line endings.
 
-## 数据契约
+## Data contract
 
-| 分区 | 分片 | 组数 | 对数 | 观测数 | 每类题数 |
+| Split | Shards | Groups | Pairs | Observations | Problems per class |
 |---|---:|---:|---:|---:|---:|
 | train | 4 | 96 | 576 | 1152 | 288 |
 | holdout | 2 | 48 | 288 | 576 | 144 |
 
-每个分片 24 组、144 对、288 行。每组覆盖四类间全部六种无序类别对。每个 JSONL 文件均为紧凑 UTF-8，每行以 LF 结尾。三份行文件以相同行号对应，按观测字节的 SHA-256 排序。配对两端不保证相邻。
+Each shard contains 24 groups, 144 pairs, and 288 rows. Each group covers all six unordered pairs of the four classes. Each JSONL file contains compact JSON encoded in UTF-8, with LF at the end of every line. The three JSONL files align by row number. Rows are sorted by the SHA-256 digest of the observation bytes. The two observations in a pair need not be adjacent.
 
-| 文件 | 用途 | 可见范围 |
+| File | Contents | Intended use |
 |---|---|---|
-| `observations.jsonl` | 每行仅 `camera`、`marker`、`boxes` | 唯一的预测输入 |
-| `labels.jsonl` | 每行仅 `label`，取 L、C、R、N | 训练损失或独立计分 |
-| `pairs.jsonl` | 组键、对键、操作类型、任务类型、观测摘要 | 管理端审计和统计 |
-| `manifest.json` | 生成版本、来源声明、分片地址、各文件摘要及数量 | 重建和核对 |
+| `observations.jsonl` | Each row contains only `camera`, `marker`, and `boxes` | The sole input to the predictor |
+| `labels.jsonl` | Each row contains only `label`, with value L, C, R, or N | Computing training loss or scoring independently |
+| `pairs.jsonl` | Group key, pair key, intervention type, task type, and observation digest | Auditing and statistics by the evaluator |
+| `manifest.json` | Generator version, provenance statement, shard address, file digests, and counts | Reconstruction and verification |
 
-只把单行观测交给预测器。分区名、文件名、行号、监督、配对另一端、索引和摘要都不要进入特征。先在训练区内部按整组拆出开发数据，固定方案后再评留出区。生成器和监督可公开重建，留出隔离依靠实验流程，不能保证保密。
+Pass just one observation row to the predictor. Exclude split names, filenames, row numbers, supervision, the other observation in the pair, indices, and digests from the features. Set aside whole groups from the training split for development. Fix the protocol before evaluating on the holdout split. Anyone can reconstruct the generator and labels from the public materials. Holdout isolation depends on the experimental procedure and cannot guarantee secrecy.
 
-### 内存用法
+### In-memory use
 
-以下例子用整数面相交判定演示行序和计分。实际实验可将 `trace(obs).label` 替换为自己的单题预测。对于外部提供的四份字节串，先用 `verify_bundle` 核对完整集合，切勿仅凭结构解析接纳未知数据。
+The example below uses integer arithmetic to test intersections with box faces and illustrates row order and scoring. In an experiment, you can replace `trace(obs).label` with your own prediction for a single observation. If you receive the four byte strings from an external source, use `verify_bundle` to check the complete set first. Never accept unfamiliar data solely because it parses correctly.
 
 ~~~python
 import json
@@ -94,51 +96,51 @@ assert counts["pairs"] == counts["both_correct"] == 144
 assert counts["rows"] == counts["correct"] == 288
 ~~~
 
-评分只接受与规范行序一致的列表或元组。缺项、超长或非法类别直接拒收。调换同长度的预测无法通过类别本身识别，应由调用者保留行序。`both_per_group` 记录每组得分，分母为 6。建议比较组内差值，并逐一去掉一组检查结论是否翻转。同一对的两端不能当成独立样本。
+The scorer accepts only a list or tuple in canonical row order. It rejects missing or extra entries and invalid classes. Preserve row order when submitting predictions. The labels alone cannot reveal that a complete sequence has been reordered. `both_per_group` records the number of correct pairs in each group out of 6. We recommend comparing differences within groups and leaving out each group in turn to check whether the conclusion reverses. Do not treat the two observations in a pair as independent samples.
 
-## 五点标记和判定
+## The five-point marker and the decision rule
 
-相机在原点，向正 z 看，正 x 向右，正 y 向上。所有距离使用同一单位。观测只允许绝对值不超过一百万的整数，拒收浮点数和布尔值。
+The camera is at the origin and looks along the positive z-axis. Positive x points right and positive y points up. All distances use the same unit. Every observation value must be an integer with an absolute value of at most one million. Floating-point numbers and booleans are rejected.
 
-- `camera = [n,f,h,v]`。正的近远面满足 n < f。水平、垂直半视角的正切分别是 h/16、v/16。
-- `marker = [x,y,z,rx,ry]`。在深度 z 放置中心和水平、垂直各两个端点。端点由中心沿对应轴平移正负 rx 或 ry 得到，两个半径均为正。
-- `boxes` 包含三个闭盒，每个用 `[x0,y0,z0,x1,y1,z1]` 表示三个下界和三个上界。三个轴的长度均为正，深度区间在近远面内。
+- In `camera = [n,f,h,v]`, the near and far plane distances n and f are positive and satisfy n < f. The tangents of the horizontal and vertical half-angles of view are h/16 and v/16, respectively.
+- `marker = [x,y,z,rx,ry]` places the center and four endpoints at depth z. The two horizontal endpoints are offset from the center by ±rx along the x-axis, and the two vertical endpoints by ±ry along the y-axis. Both radii are positive.
+- `boxes` contains three closed boxes. The array `[x0,y0,z0,x1,y1,z1]` lists the three lower bounds followed by the three upper bounds. Each box has positive extent along all three axes, and its depth interval lies between the near and far planes, inclusive.
 
-点 (X,Y,Z) 入锥须同时满足 `n ≤ Z ≤ f`、`16|X| ≤ hZ` 和 `16|Y| ≤ vZ`。从原点到该点的闭线段只要接触任一闭盒就算被挡，包括相切和端点接触。完全位于目标之后的盒不挡。重复遮挡同一点只扣一次。清晰点不足三个判不可见 N。其余按中心横投影三等分，`48x < −hz` 判左 L，`48x > hz` 判右 R，两条分界及其间判中 C。五点计数不能直接解释为连续面积比例。
+A point (X,Y,Z) lies inside the view frustum if it satisfies all three inequalities `n ≤ Z ≤ f`, `16|X| ≤ hZ`, and `16|Y| ≤ vZ`. A point is occluded if the closed line segment from the origin to the point touches any closed box. Tangency and contact at an endpoint both count. A box entirely behind the target does not occlude it. Count a point only once even if several boxes occlude it. If fewer than three points are clear, the marker is invisible (N). Otherwise, divide the projected image width into thirds and classify the marker by the horizontal position of its center. The label is left (L) if `48x < −hz`, right (R) if `48x > hz`, and center (C) on or between the two boundaries. The five-point count does not directly measure the fraction of a continuous area that is visible.
 
-两套判定仅共用数据结构。`project` 先把盒截到标记深度，在有理数平面取截后角点的投影凸包。正深度凸盒的投影是这些角点的凸包。`trace` 以整数枚举六个面的线段交点，观察点在盒外，所以有交必先接触边界面。每条观测都比较类别和五个点的状态。状态顺序为中心、左、右、下、上，`+` 清晰、`-` 遮挡、`*` 锥外。状态不保存到观测或标签。
+The two solvers share only their data structures. `project` first clips each box at the marker depth, then uses rational arithmetic to construct the convex hull of the projected corners of the clipped box. For a convex box at positive depth, this hull is the projection of the box. `trace` uses integer arithmetic to enumerate intersections between the segment and the six faces. Since the viewpoint lies outside the box, any intersection must first touch a boundary face. For each observation, the two solvers must agree on the label and the states of all five points. The point order is center, left, right, bottom, top. The symbols `+`, `-`, and `*` indicate clear, occluded, and outside the frustum, respectively. Neither observations nor labels store these states.
 
-## 分区与去模板检查
+## Split and template reuse checks
 
-生成按固定的 SHA-256 计数流取整数并拒绝有偏余数区间，不依赖系统时间、浮点随机分布或字典散列种子。分区差异由两端的观测重新计算。盒按无序多重集匹配，检测哪个对象的哪些坐标发生了变化。
+The generator draws integers from a fixed SHA-256 counter stream and rejects the range of remainders that would introduce bias. It does not depend on system time, floating-point random distributions, or the dictionary hash seed. To check how the splits differ, the audit derives each intervention directly from the two observations in the pair. It matches boxes as an unordered multiset to identify the object that changed and the coordinates involved.
 
-| 干预签名 | 训练对 | 留出对 | 几何变化 |
+| Intervention signature | Training pairs | Holdout pairs | Geometric change |
 |---|---:|---:|---|
-| lateral | 384 | 0 | 只移动标记一个横向或纵向坐标 |
-| slide_depth | 96 | 0 | 闭盒沿深度平移 |
-| shift_xy | 96 | 0 | 一个盒沿两个平面轴同时移动 |
-| field | 0 | 96 | 只变水平或垂直视角 |
-| range | 0 | 48 | 只变标记深度 |
-| lateral_range | 0 | 48 | 同时变标记横坐标和深度 |
-| front | 0 | 48 | 只变盒的近面，盒中心仍在标记之后 |
-| shift_one | 0 | 48 | 一个盒沿单个平面轴移动 |
+| lateral | 384 | 0 | Change only the horizontal or the vertical coordinate of the marker |
+| slide_depth | 96 | 0 | Translate a closed box along the depth axis |
+| shift_xy | 96 | 0 | Translate one box along both image-plane axes at once |
+| field | 0 | 96 | Change only the horizontal or vertical field of view |
+| range | 0 | 48 | Change only the marker depth |
+| lateral_range | 0 | 48 | Change the horizontal coordinate and depth of the marker together |
+| front | 0 | 48 | Move only the near face of a box while its center stays behind the marker |
+| shift_one | 0 | 48 | Translate one box along a single image-plane axis |
 
-组合题的不可见端须有指定数量的必要遮挡体。逐一移除某个盒后若恢复可见，该盒即为必要。训练要求两个，留出要求三个。越界题则区分移动标记与收窄视角时叠加部分遮挡。
+In joint occlusion problems, the invisible observation must have a specified number of essential occluders. A box is essential if removing that box alone restores visibility. The training split requires two essential boxes, and the holdout split requires three. Frustum boundary problems distinguish moving the marker from narrowing the field of view in combination with partial occlusion.
 
-主审计按固定顺序维护跨分片登记。精确观测忽略盒序，不允许整行重复。中心视线去符号、交换横纵轴取规范序，并约去最大公约数，故意忽略标记大小和干扰项。盒布局同样排除换序、镜像、横纵互换和等比缩放。两个键都只允许在同一反事实对内复用。当前版本 1728 条观测得到 1338 个规范视线键和 1152 个规范布局键。回读测试还会按不同顺序独立重建分片，再从导出内容检查配对和隔离。
+The main audit maintains a registry across shards in a fixed order. It ignores box order when checking for exact duplicate observations and rejects any repeated row. To construct the canonical key for the ray through the marker center, it removes signs, puts the horizontal and vertical axes in canonical order, and divides out the greatest common divisor. This key deliberately ignores marker size and distractors. The box layout key is invariant to box order, reflection, swapping the horizontal and vertical axes, and uniform scaling. Either key may recur only within the same counterfactual pair. In the current version, 1728 observations yield 1338 canonical ray keys and 1152 canonical layout keys. The readback tests also rebuild shards independently in different orders, then check pairing and split isolation from the exported contents.
 
-这些检查排除了所列等价变换与干预签名的跨区重复。不同分区仍共用数学定义和采样范围，近似几何、数值尺度、盒形与类别的相关性仍可能成为捷径。该实验不能验证自然场景识别能力。
+These checks rule out repetition across splits under the listed equivalence transformations and prevent overlap in intervention signatures. The splits still share mathematical definitions and sampling ranges. Similar geometries, numerical scale, and correlations between box shapes and classes may still offer shortcuts. The experiment cannot establish recognition ability in natural scenes.
 
-## 三个手算检查
+## Three checks by hand
 
-1. **丢弃偏移符号会合并异类输入。** 取相机 `[1,200,16,16]`，标记 `[0,0,96,12,8]`。固定两盒 `[2,-1,23,4,1,25]`、`[-1,5,71,1,7,73]`，分别挡住右端和上端。第三盒从 `[5,-1,47,7,1,49]` 换为 `[-7,-1,47,-5,1,49]`。前者重复挡右端，后者改挡左端，清晰点由三个变为两个，类别从 C 变为 N。两端的中心都清晰。若只保留盒中面相对投影偏移的绝对值、尺寸与深度，就无法区分。固定版中这种配对碰撞训练为 0 对，留出为 48 对。只用这类折叠表示确定性答题时，留出双端命中至多 240/288。
-2. **中面在后不等于整盒在后。** 沿用该相机与标记，另两盒完全在标记后。`[-15,-10,96,15,10,104]` 恰好在标记平面接触全部五点，判 N。只把近面从 96 改到 97，五点全清晰，判 C。
-3. **改变视角可以改变方位。** 标记 `[36,0,96,12,8]`，三盒都在标记后。取 h=16 时 `48×36 > 16×96`，判 R。取 h=18 时恰是分界，判 C。空间坐标完全相同。
+1. **Discarding the signs of offsets can merge inputs with different labels.** Use camera `[1,200,16,16]` and marker `[0,0,96,12,8]`. Keep two boxes fixed at `[2,-1,23,4,1,25]` and `[-1,5,71,1,7,73]`. They occlude the right and top endpoints, respectively. Change the third box from `[5,-1,47,7,1,49]` to `[-7,-1,47,-5,1,49]`. In its first position it also occludes the right endpoint. In its second position it occludes the left endpoint instead. The number of clear points drops from three to two, changing the label from C to N. The center stays clear in both observations. The two observations become indistinguishable if the representation keeps only box dimensions, depths, and the absolute values of the relative projected offsets at the box midplanes. In the fixed release, this collision occurs in 0 training pairs and 48 holdout pairs. A deterministic predictor using only this representation can get at most 240/288 holdout pairs correct.
+2. **A box can extend to the marker even when its midplane lies behind it.** Use the same camera and marker, with the other two boxes entirely behind the marker. The box `[-15,-10,96,15,10,104]` touches all five points exactly at the marker plane, giving N. Moving only the near face from 96 to 97 leaves all five points clear, giving C.
+3. **Changing the field of view can change the direction label.** Use marker `[36,0,96,12,8]` with all three boxes behind it. At h=16, `48×36 > 16×96`, giving R. At h=18, the projection falls exactly on the boundary, giving C. All spatial coordinates stay the same.
 
-## 资源与许可范围
+## Resources and license scope
 
-重建时只缓存一个分片的行、少量校验字节串和跨分片几何登记。标准库单线程执行。Windows 取本进程峰值工作集与峰值提交量中的较大值，Linux 与 macOS 取进程峰值常驻内存。在分组及分片边界轮询，达到 80 MiB 时停止，给 90 MiB 预算留余量。此轮询不提供操作系统级硬限制。其他平台未适配峰值计量。建议在轻量独立进程中运行，不要在已占用大量内存的解释器中重建。
+During reconstruction, the program caches only the rows of one shard, a few byte strings for verification, and the geometry registry shared across shards. It runs on a single thread using the standard library. On Windows it uses the larger of the process’s peak working set and peak committed memory. On Linux and macOS it uses the process’s peak resident memory. It polls at group and shard boundaries and stops at 80 MiB to leave headroom within the 90 MiB budget. Polling cannot enforce a hard limit at the operating system level. Peak memory measurement is unavailable on other platforms. Run reconstruction in a lightweight, separate process. Avoid using an interpreter that already consumes substantial memory.
 
-本版 Windows、Python 3.14.3 下，两次完整内存重建合计约 1.33 CPU 秒，峰值约 27.4 MiB。16 项测试含 1200 个随机例、逐行重算、几何复用和篡改负控，峰值约 40.4 MiB。不同机器和解释器会影响速度和内存。这些是本版生成与校验的测量，不代表预测模型成绩。
+For this version on Windows with Python 3.14.3, two complete in-memory reconstructions took about 1.33 CPU seconds in total and used about 27.4 MiB of peak memory. The 16 tests include 1200 random cases, recomputation of every row, checks for geometry reuse, and negative controls for tampering. Peak memory during testing was about 40.4 MiB. Speed and memory use vary by machine and interpreter. These measurements describe generation and verification for this version. They do not measure model performance.
 
-适用范围见 [SCOPE.md](SCOPE.md)。
+See [SCOPE.md](SCOPE.md) for the scope of the license.

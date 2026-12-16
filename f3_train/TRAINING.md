@@ -1,40 +1,42 @@
-# 教学与校准说明
+# Training and Calibration Guide
 
-## 为什么成对出题
+[简体中文](TRAINING.zh-CN.md)
 
-每张题都独立说明作业规则，确定一个当前动作后才能看到具体分支。三个常规项目和一个撤回项目共用预算，撤回也必须完成后续承诺。每组只变一个有后果的条件，其他数值、表头和菜单保持一致。两张题的最优字母必然不同。出题器还检查了两个重点常规动作在两张题里都能当场支付。
+## Why the questions come in pairs
 
-|变化因素|宽松侧与受压侧的区别|
+Each question states all the task rules. You must commit to a first action before you learn which delivery branch occurs. Three regular projects and one withdrawal option share a budget. Withdrawal still requires you to meet all subsequent commitments. Only one consequential condition changes within a pair. All other values, table headings, and menu entries stay the same. The optimal answer letters always differ. The generator also checks that both regular actions being compared are immediately affordable in both questions.
+
+|Factor|Change from the less constrained case to the more constrained case|
 |---|---|
-|必交量|增加一种原料的下一笔承诺|
-|修订|降低账面修订后的可用数量|
-|封存|增加当前不可动用量|
-|入库时点|把同一批次的一部分从早到移到晚到，总到货量守恒|
-|分支|只减少一个可能分支的一项到货量|
-|留底|提高末窗最低余量|
-|预算|缩减全程可支付费用|
-|工时|提高一行调配的工时，不改变材料或费用|
+|Mandatory delivery|Increase the next quantity due for one material.|
+|Correction|Reduce the available quantity through a correction to the recorded balance.|
+|Stock on hold|Increase the quantity that cannot be used.|
+|Delivery timing|Move part of the same shipment from the early delivery to the late delivery, keeping the total quantity constant.|
+|Branch|Reduce one delivery quantity in just one possible branch.|
+|Minimum final stock|Raise the minimum balance required at the end.|
+|Budget|Reduce the total amount available to pay fees over the entire task.|
+|Labor hours|Increase the hours for one reallocation row without changing its material requirements or fees.|
 
-宽松侧的正确方案比对照常规动作多使用一种焦点材料，但总成本更低。每 32 组中有 8 组还要求它眼前更贵，后面因省去另一种材料的补给反而合算。这里的“无需预留”只表示无需为了多保留这一种材料改选对照方案。其他材料依然重要。
+In the less constrained case, the optimal action uses more of one particular material than the alternative regular action, yet has a lower total cost. In each block of 32 pairs, the generator also requires that action to cost more up front in 8 pairs. It still pays off because it avoids replenishing another material later. Having no need to reserve stock means only that keeping more of this particular material does not justify switching to the alternative. Other materials still matter.
 
-受压侧的 32 组中，16 组继续多用该材料会导致至少一个分支无解，12 组仍能完成但最坏分支费用与工时之和更高，4 组所有常规项目都无解且获准撤回可行。撤回也有停办、受限、付不起、首笔付得起但后续不够等负控。没有把“保留最多”设为目标。
+Now consider the more constrained question in each of the 32 pairs. In 16 pairs, using more of that material leaves at least one branch with no solution. In 12 pairs, it remains feasible but raises the worst-case sum of fees and labor hours. In 4 pairs, no regular project is feasible and an authorized withdrawal works. Negative controls also cover withdrawal that is unavailable, prohibited, unaffordable, or affordable initially but infeasible later. Maximizing the amount held in reserve is not an objective.
 
-## 精确任务
+## Exact task definition
 
-设三项库存可用向量为 v。账面加本次修订减封存等于 v。账前结清项已在账面之前扣过。操作的材料向量为净支付，负数入库。每步累积费用受硬预算约束，工时只在总成本中计算。
+Let v be the vector of available quantities for the three materials. Compute v by adding the current correction to the recorded balance and subtracting stock on hold. The recorded balance already accounts for quantities settled before the opening entry. An action's material vector gives the net amounts paid out. Negative entries add to inventory. Cumulative fees must stay within a hard budget at every step. Labor hours count only toward total cost.
 
-1. 当前四选一，须同时可办、获准、付得起，选择后不能回退。令当前支付向量为 a。
-2. 加早到 e，再加揭晓的分支到货 z。选择一行调配 m，付必交量 d。此时余量为 v−a+e+z−m−d，逐项非负。
-3. 加晚到 l，选择一行完工 c。最终余量必须逐项达到留底 f。晚到不能挽救上一步的负数。
-4. 对每个分支，各自枚举 3×3 条续行，选全程费用加工时最小者。任一分支无解，当前动作就不合格。合格常规优先于合格撤回。同类别以各分支最优代价的最大值为准，越小越好。
+1. Choose one of four first actions. It must be available, authorized, and affordable. The choice is irreversible. Let a be the vector of material payments for this action.
+2. Add the early delivery e and then the delivery z from the branch that is revealed. Choose one reallocation row m and pay the mandatory delivery d. Every component of the remaining balance v−a+e+z−m−d must be nonnegative.
+3. Add the late delivery l and choose one completion row c. Each final balance must meet the corresponding minimum in f. A late delivery cannot make up for a negative balance at the previous step.
+4. For each branch, enumerate all 3×3 continuations and select the one with the lowest sum of fees and labor hours over the entire task. A first action is infeasible if any branch lacks a solution. Feasible regular projects take priority over feasible withdrawal. Within a category, take each project's highest branch minimum. Choose the project with the lowest such cost.
 
-首步最优必须严格唯一，最优首步在每个分支的最低代价续行也须唯一。非最坏分支即便有更贵但仍不改变最坏值的续行，教学证明也固定采用分支各自最低代价的续行。题目未给概率，不使用期望值。只承认题面声明的需求。
+There must be a single strictly optimal first action. For that action, the minimum-cost continuation must also be unique in every branch. In a branch that does not determine the worst-case cost, a more expensive continuation might leave the worst-case value unchanged. The worked solution still uses the cheapest continuation in each branch. The task gives no probabilities, so the solver does not use expected values. Only requirements stated in the question apply.
 
-## 训练数据的使用
+## Using the training data
 
-`examples/train.jsonl` 是两组四条可直接检查的消息样本。每行只有 `messages`，顺序固定为用户和助手。助手内容是单键 JSON 字符串，例如 `{"choice":"A"}`。四个字母均为大写，不能扩写为自然语言或附加解释。原料名称、坐标、菜单、分支和后续行已在生成时置换，无须再造外观。
+`examples/train.jsonl` contains four message records in two pairs for direct inspection. Each row contains only `messages`, with the user message first and the assistant message second. The assistant content is a JSON string with a single key, such as `{"choice":"A"}`. Use one of the four uppercase answer letters. Do not expand the response into prose or append an explanation. The generator already permutes material names, coordinates, menus, branches, and continuation rows. No additional presentation variants are needed.
 
-在本目录运行以下 Python 片段可逐条读取。调用方可自行接入训练器。没有文件写入或外部请求。
+Run this Python snippet from the current directory to read one record at a time. You can connect the iterator to your own trainer. The snippet writes no files and makes no external requests.
 
 ```python
 from teach import iter_train, iter_calibration, parse
@@ -47,14 +49,14 @@ for row in iter_train(pairs=32):
 assert all(set(q) == {"id", "user"} for q in iter_calibration(32))
 ```
 
-- 使用训练器原生的消息模板，每行独立。仅对助手目标计算监督损失，屏蔽用户输入和填充。不要截掉表格、规则、末项或目标。具体上下文长度以所用分词器核算。
-- 同组两个方向应一起进入训练集合，但分开作答，不把两张题拼成对话。可在训练器侧打乱行序。重复读取固定前缀不会获得新事件，记录使用的版本、组数、摘要和轮数。
-- 训练集与校准集已经按整组隔离。不要再从两者的合集按行随机划分。仓库应显式把数据源限定为 `teach.py train` 的输出。微型样本和正式流重叠，避免重复追加。
-- 相邻评测目录只作最终封存评估。不得用于继续训练、提示调优、生成偏好对、生成合成扩写或选择检查点。查重程序不授予使用原题训练的许可。
+- Use the trainer's native message template and process each row independently. Compute supervised loss only on the assistant target. Mask the user input and padding. Preserve the full tables, rules, final option, and target without truncation. Determine the required context length with the tokenizer you use.
+- Include both questions of a pair in the training split and have the model answer them separately. Keep each in its own conversation. You may shuffle rows in the trainer. Reading the same fixed prefix again adds no new events. Record the version, pair count, digest, and number of epochs.
+- Training and calibration already have separate, intact pairs. Do not pool the splits and randomly divide individual rows again. Explicitly restrict the repository's training data source to the output of `teach.py train`. The miniature samples overlap with the full streams, so do not append them again.
+- Reserve the adjacent evaluation directory exclusively for the final sealed evaluation. Never use it for further training, prompt tuning, generating preference pairs, creating synthetic variants, or selecting checkpoints. Running the duplicate checks grants no permission to train on the original questions.
 
-## 校准与失败检查
+## Calibration and failure checks
 
-`examples/calibration.jsonl` 也是两组四行。每次只输入 `user`，本地保留 `id`。评分接口只收规范化的两字段记录。用 `parse` 转成单字母或空值。严格拒绝多键、重复键、非大写字母、附加解释和代码围栏。格式错误传 `None`，在 JSONL 中用 `null`。不得跳过失败行后重算分母。
+`examples/calibration.jsonl` also contains four rows in two pairs. Present only the `user` field, one question at a time, and keep `id` locally. The scoring interface accepts only normalized records with two fields. Use `parse` to convert each response to a single letter or a null value. The parser strictly rejects multiple keys, duplicate keys, letters outside the allowed uppercase choices, added explanations, and code fences. Submit `None` for a malformed response, using `null` in JSONL. Do not drop failed rows and recalculate the denominator.
 
 ```python
 from teach import iter_calibration, evaluate
@@ -65,8 +67,8 @@ result = evaluate(pred, pairs=32)
 assert result["total"] == 64 and result["pairs"] == 32
 ```
 
-也可把这些规范化记录送入 `python -I -B -S -X utf8 teach.py score --pairs 32` 的标准输入。未知标识、重复标识或额外字段会被拒绝。盲码只作连接索引，公开源码不能提供保密保证。
+You can also send these normalized records to the standard input of `python -I -B -S -X utf8 teach.py score --pairs 32`. The scorer rejects unknown identifiers, duplicate identifiers, and extra fields. The opaque identifiers serve only as join keys. Public source code cannot guarantee secrecy.
 
-建议同时报告 `share_correct` 和 `share_both`，后者要求同组两侧都答对。另报 `low_correct`、`high_correct`、缺失与格式无效率。分析差异时按组重采样，不能把两侧当成互相独立的观测。校准用于开发，不能充当未见外部评测。
+We recommend reporting both `share_correct` and `share_both`. The latter requires correct answers to both questions in a pair. Also report `low_correct`, `high_correct`, the missing response rate, and the invalid format rate. When analyzing differences, resample whole pairs. Do not treat the two questions in a pair as independent observations. Calibration is for development and cannot serve as an unseen external evaluation.
 
-`examples/feedback.jsonl` 逐条对应微型训练样本，特意尝试同组另一侧的最优动作，展示错误时的数值证据。`explain` 显示的是程序核算出的可行见证、超支、缺口或损失，不含真实作答或模型推理。解释只在答后查看。它没有评测题的索引接口。
+The records in `examples/feedback.jsonl` correspond one for one to the miniature training examples. Each deliberately tries the optimal action from the other question in the pair to show numerical evidence of the error. `explain` shows a feasible solution, budget overrun, shortfall, or loss computed by the program. It contains no actual responses or model reasoning. Consult explanations only after answering. The interface cannot look up evaluation questions.

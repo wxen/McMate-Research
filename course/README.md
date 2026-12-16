@@ -1,19 +1,21 @@
-# 有限资源教学语料
+# Training Corpus for Resource Allocation Under Constraints
 
-训练目标是四选一的下一步用料决策。一次过度保守会增加代价，一次过度使用会导致后续交付受阻。每组两条任务的区别来自一个条件的改变。每次给模型一条记录，不把同组另一题或解释拼入上下文。
+[简体中文](README.zh-CN.md)
 
-## 取数
+The model chooses one of four ways to use resources in the next step. A single overly cautious choice can raise costs. Using too much in one step can block a later delivery. The two tasks in each pair differ in one condition. Give the model one record at a time. Keep the other task in the pair and any explanation out of the context.
 
-| 用途 | 模式 | 条数 | 如何使用 |
+## Selecting the data
+
+| Purpose | File pattern | Count | How to use the data |
 |---|---|---:|---|
-| 训练 | `course/train/part-*.jsonl` | 8,192 | 每行一组 messages，监督末条助手消息 |
-| 同分布校准 | `course/calibration/part-01.jsonl` | 1,024 | 每行只含 id、user。只提交 user 作答 |
-| 独立资源评测 | [F3](../f3/README.md) | 192 个事件 | 主版和两个变体共享同一批事件，按组计数 |
-| 路径判断评测 | [F4](../f4/README.md) | 192 个事件 | 用独立图与事件回执测量下一步选择 |
+| Training | `course/train/part-*.jsonl` | 8,192 | Each line contains one `messages` array. Apply supervision to the final assistant message. |
+| In-distribution calibration | `course/calibration/part-01.jsonl` | 1,024 | Each line contains only `id` and `user`. Send only `user` to the model. |
+| Independent resource evaluation | [F3](../f3/README.md) | 192 events | The main version and both variants use the same events. Group the versions by event and count each group once. |
+| Path selection evaluation | [F4](../f4/README.md) | 192 events | Use independent graphs and reported event outcomes to measure the next choice. |
 
-请只匹配 train 子目录。目录里的教学例句、带答案的稽核文件、评测与校准输入都不可按训练样本并入同一实验。公开真值便于复核，也意味着接触过答案的模型需要声明暴露情况。全量训练文件由独立生成器逐字节产生，助手字段全部来自程序求解。没有真实玩家、商业程序、第三方模型输出或游戏画面。
+Restrict file matching for training to the `train` subdirectory. Exclude the instructional examples, audit files containing answers, evaluation inputs, and calibration inputs from the training set for the same experiment. Public ground truth makes verification easier. Disclose any exposure the model has had to the answers. A standalone generator produces the complete training files byte for byte. A solver generates the contents of every assistant field. The corpus contains no real player data, commercial software, third-party model outputs, or game footage.
 
-在仓库根目录执行以下命令。Python 3.10 及以上，只需标准库，不联网。
+Run these commands from the repository root with Python 3.10 or later. They use only the standard library and run offline.
 
 ```text
 python -I -B -S -X utf8 verify.py
@@ -23,14 +25,14 @@ python -I -B -S -X utf8 f3/build.py --verify
 python -I -B -S -X utf8 f4/build.py --verify
 ```
 
-第一项验证整个版本。第二项逐行复算训练、校准分片，检查格式、成对边界、分片内容、顺序和标签。第三项复算八个因素的对照、双解一致性及四类等价指纹的隔离。最后两项从规则重建评测。详见[生成与评分](../f3_train/README.md)、[教学建议](../f3_train/TRAINING.md)和[隔离范围](../f3_train/INDEPENDENCE.md)。
+The first command verifies the entire release. The second recomputes the training and calibration shards line by line, checking the format, pair boundaries, shard contents, order, and labels. The third recomputes the contrasts for all eight factors, checks agreement between the two solution methods, and verifies that the splits share no fingerprints under any of the four definitions of equivalence. The last two commands rebuild the evaluations from their rules. See [Generation and scoring](../f3_train/README.md), [Training guidance](../f3_train/TRAINING.md), and [Scope of the independence checks](../f3_train/INDEPENDENCE.md).
 
-## 监督和测量
+## Supervision and measurement
 
-训练行末条的 content 是字符串。其内部 JSON 对象只有 choice 一个键，取值为大写 A、B、C 或 D。训练时将用户文本和角色模板的标记从损失里屏蔽。校准时从生成结果按严格协议取索引，不用 id 预测。建议同时报告单题正确率、同一组两题都答对的比例、格式错误、截断率和每组两行都选同一个字母的比例。每 1,024 行组成一个分片，配对不跨分片。
+The `content` field of the final message in each training record is a string. The string encodes a JSON object with a single key, `choice`, whose value is an uppercase A, B, C, or D. Mask the user text and role template tokens when computing the training loss. For calibration, follow the strict parsing protocol to extract the option index from the generated response. Do not use `id` to predict the answer. We recommend reporting item accuracy, the fraction of pairs with both answers correct, format errors, the truncation rate, and the fraction of pairs in which the model chose the same letter twice. Each shard contains 1,024 lines. Pairs never cross shard boundaries.
 
-若比较通用建议与具体状态摘要，必须在派题前固定模型、输出预算与统计单位。额外信息可能降低推理长度，也可能把注意力从关键条件移开。记录共同完整作答的配对数，和缺答计错的全分母结果一起看。不能按评测得分回头选择模板或预算。评价动作是否靠谱，还需要独立的互动世界验证。
+When comparing general advice with a summary of the specific state, fix the model, output budget, and unit of analysis before assigning tasks. Extra information can shorten reasoning or distract the model from a decisive condition. Report how many pairs received complete responses under both conditions, alongside results for the full sample with missing responses counted as incorrect. Do not use evaluation scores to select a template or budget after the fact. Assessing whether the actions are reliable also requires independent testing in an interactive world.
 
-## 许可
+## License
 
-数据卡中的 v0.2.0 新增材料遵从仓库[非商业研究许可](../LICENSE)。本课程只对应人为设定的有限规则，无法据此推断真实游戏能力。
+The repository’s [noncommercial research license](../LICENSE) applies to the v0.2.0 additions listed in the data card. This course covers only a finite set of deliberately designed rules. Its results do not establish how well a model can play an actual game.

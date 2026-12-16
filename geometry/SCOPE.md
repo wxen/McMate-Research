@@ -1,7 +1,9 @@
-# 透视几何实验的资料边界
+# Scope of the perspective geometry experiments
 
-本目录中的原创数值场景、标签与分组编排、程序、测试、题解和说明按本仓的[非商业研究许可](../LICENSE)提供。具体范围见[数据卡](../DATA_CARD.md)。许可适用于许可人拥有权利的部分，不占有数学事实、几何方法或他人的独立成果。
+[简体中文](SCOPE.zh-CN.md)
 
-允许非商业开发、训练和免费再分发，使用者可以保留自己的闭源实现。分发受保护材料时应保留许可、来源与必要声明，改动后简要注明。商业使用需要另获许可。Python 运行环境和第三方提供的内容由其各自的权利人授权。
+The repository’s [noncommercial research license](../LICENSE) covers the original numerical scenes, labels, group assignments, programs, tests, worked solutions, and documentation in this directory. The [data card](../DATA_CARD.md) details the scope. The license applies only to material in which the licensor holds rights. It makes no claim to mathematical facts, geometric methods, or the independent work of others.
 
-全部题目由整数几何算法构造。本目录不包含程序产品、真实玩家记录、真实游戏画面或外部模型回答。数字目标的类别只表示五条采样线在规定相机几何中的可见性及方位。
+The license permits noncommercial development, training, and free redistribution. You may keep your own implementation closed source. When distributing covered material, retain the license, source attribution, and required notices. Briefly describe any changes you make. Commercial use requires separate permission. The Python runtime and third-party content are licensed by their respective rights holders.
+
+All problems are constructed using integer geometry. This directory contains no product software, records of real players, actual gameplay footage, or responses from external models. The labels describe only the visibility and direction of a numerical target as determined by five sample rays under the specified camera geometry.
