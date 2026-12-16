@@ -6,6 +6,10 @@
 
 [English](README.md) · [数据卡](DATA_CARD.zh-CN.md) · [许可全文](LICENSE) · [GitHub](https://github.com/wxen/McMate-Research) · [Gitee](https://gitee.com/fruit-whisperer/mcmate-research)
 
+## v0.4.0　运货任务
+
+[运货训练集](courier/README.zh-CN.md)新增 768 组、1,536 个情境，覆盖八种条件变化。每组只有一项条件发生变化，合规方案的最优选择随之改变。可按整张菜单或单项报价训练。使用 `python -I -B -S -X utf8 courier/examples.py menu --limit 1` 预览一组。本系列只发布训练数据。
+
 ## v0.3.0　几何感知与反事实对照
 
 [几何实验](geometry/README.zh-CN.md)新增 864 对题目。只改动一个对象的几何信息，要求算法对同一对中的两个场景都判断正确。配套的[八视图评估](geometry/ray_equiv/README.zh-CN.md)和[线性读出复现](geometry/linear/README.zh-CN.md)可以检验原样高分是否依赖绝对尺度或遮挡位置。
@@ -23,7 +27,7 @@
 | [F3 库存履约](f3/README.zh-CN.md) | 192 个事件，1,728 个独立输入 | 比较无补充、一般提醒与列出余量三种呈现 |
 | [F4 路径判断](f4/README.zh-CN.md) | 192 个事件，1,728 个独立输入 | 研究跨层、折返、旧回执和未结算动作 |
 
-**训练只读 `course/train/part-*.jsonl`。** 两组评测各有三种条件和三个版本，九份呈现共享同一底层事件。主比较在各自的预注册中固定，重写题面不能扩大样本量。校准分片与训练分片的格式不同。请从[训练说明](course/README.zh-CN.md)开始。
+**本节系列的训练只读 `course/train/part-*.jsonl`。** 两组评测各有三种条件和三个版本，九份呈现共享同一底层事件。主比较在各自的预注册中固定，重写题面不能扩大样本量。校准分片与训练分片的格式不同。请从[训练说明](course/README.zh-CN.md)开始。
 
 ## 闭合资源流
 

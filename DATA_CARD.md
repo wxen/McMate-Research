@@ -2,6 +2,12 @@
 
 [简体中文](DATA_CARD.zh-CN.md)
 
+## Additions in v0.4.0
+
+[Courier](courier/README.md) adds one training file, a reader, a checker, deterministic controls and tests. The McMate project author contributed this original synthetic material under the repository [LICENSE](LICENSE). The file contains 768 pairs in eight contiguous blocks. Every pair contains four offers, two states, a changed-field index and two solver labels. A single rule input differs between states. The least expensive feasible offer must change. No provider output, real player data, application source, adapter weights or evaluation split is distributed in this addition.
+
+The four menus and four isolated offers per state are alternative renderings of 1,536 situations. A fixed cheapest-offer policy gets 384 states and zero pairs right by construction. Even with a perfect rule engine except for the time check, none of the 96 deadline pairs is solved on both sides. Keep whole pairs together, audit by changed field, and include unchanged-winner controls when evaluating new readers. The task omits pathfinding, execution, world perception and long-horizon planning. See the [sampling notes and schema](courier/README.md) for exact limits.
+
 ## Additions in v0.3.0
 
 The author of the McMate project (wxen on GitHub, fruit-whisperer on Gitee) contributed [geometry](geometry/README.md) in this release. The repository [LICENSE](LICENSE) applies to the original generator, the pairing scheme, the numerical data shards, the original documentation, the experiments, and the tests to the extent that the author holds the rights to license them. The first clause of the license addresses individual facts and mathematical methods. The splits for earlier data series remain unchanged. All entries in the following table use programmatically generated integer geometry. They contain no responses from external models or content from real players.

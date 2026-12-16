@@ -8,6 +8,7 @@ When should a game agent change its decision? These benchmarks pair situations t
 
 | Goal | Start here | Unit of evidence |
 | --- | --- | --- |
+| Train on decisions that must change | [Courier](courier/README.md) and [reference policies](courier/controls.py) | 768 pairs, 1,536 states, eight kinds of change |
 | Train a four-choice model | [Course](course/README.md) and [generator](f3_train/README.md) | 8,192 supervised examples in 4,096 pairs, plus 1,024 separate calibration inputs |
 | Test inventory commitments | [F3](f3/README.md) and [analysis plan in English](f3/PREREG.en.md) | 192 events, each with nine presentations |
 | Test routing and stale information | [F4](f4/README.md) and [analysis plan in English](f4/PREREG.en.md) | 192 events, each with nine presentations |
@@ -41,7 +42,8 @@ This check verifies six shards, tests invariance across eight views and reproduc
 
 ## Keep training and evaluation separate
 
-- **Load only `course/train/part-*.jsonl` for supervised training.** The calibration split uses a different schema. The [training guide](f3_train/TRAINING.md) and [independence checks](f3_train/INDEPENDENCE.md) explain how pairs and overlap checks work.
+- **Courier.** Use [courier/train.jsonl](courier/train.jsonl) for supervised training. Run `python -I -B -S -X utf8 courier/examples.py menu --limit 1` to inspect a pair. This series has no public evaluation split.
+- **Course.** Load only `course/train/part-*.jsonl` for supervised training. The calibration split uses a different schema. The [training guide](f3_train/TRAINING.md) and [independence checks](f3_train/INDEPENDENCE.md) explain how pairs and overlap checks work.
 - Each of F3 and F4 has three conditions and three surface variants per event, for 1,728 requests per suite. Present one request at a time. Group all nine presentations by event for statistical analysis. The original [F3](f3/PREREG.md) and [F4](f4/PREREG.md) preregistrations define the primary comparisons.
 - The questions retain their original language. Translating or rewriting an input changes the measurement. Public reference answers and audit files can expose the evaluation set. Disclose any such exposure and use independent held-out tasks for subsequent claims.
 
