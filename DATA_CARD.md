@@ -2,6 +2,14 @@
 
 [简体中文](DATA_CARD.zh-CN.md)
 
+## Additions in v0.7.0
+
+[Rendezvous](rendezvous/README.md) pairs two controlled movement outcomes in each of 16 fixtures. Each uses one of four floor profiles and one of four headings. The published [measurements](rendezvous/motion.jsonl) use relative block displacements, timing, orientation and health and food indicators. The 32 skill executions occurred in separate resets. A synthetic task specifies where the player wants to meet. There was no in-game delivery.
+
+The [reader](rendezvous/tool.py) reproduces 128 Simplified Chinese prompts. Each presentation crosses two meeting points with both option orders. Submit the model's final answers separately. Scoring distinguishes the choice, its supporting coordinates and complete success across all four variants. Missing replies count as failures. [Tests](rendezvous/test_tool.py) check arithmetic from the displayed positions, the original export fingerprint and controls that can succeed on single rows while failing every family.
+
+This public diagnostic is unsuitable for unseen performance claims. It includes no API transcripts, private user messages, world saves, game assets, training examples from model outputs or model weights. Earlier series retain their original inputs and rules.
+
 ## Additions in v0.6.0
 
 [Batches](batches/README.md) covers uncertain stock, reserves and overlapping ingredient choices. Each of the 768 training families contains two orders that differ in one field. The training set has 1,536 distinct net orders under material relabeling and slot permutation. It produces 6,144 Chinese prompts per form, 18,432 overall. A verifier compares maximum flow with subset enumeration for both supply endpoints and all four batch counts. The [unit tests](batches/test_oracles.py) include separate assignment checks.

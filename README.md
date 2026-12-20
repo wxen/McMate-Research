@@ -8,6 +8,7 @@ When should a game agent change its decision? These benchmarks pair situations t
 
 | Goal | Start here | Unit of evidence |
 | --- | --- | --- |
+| Choose a meeting point from measured movements | [Rendezvous](rendezvous/README.md) and [paired scorer](rendezvous/tool.py) | 16 controlled fixtures, 32 actions, 128 diagnostic prompts |
 | Plan batches with substitute ingredients | [Batches](batches/README.md) and [paired scorer](batches/tool.py) | 768 pairs, three representations, four layouts per state |
 | Allocate materials across outstanding orders | [Promises](promises/README.md) and [shortcut checks](promises/controls.py) | 768 three-state families with changing and stable answers |
 | Recount paired choices | [Courier paired statistics](courier_stats/README.md) | Family-level comparisons from your own records or an artificial demonstration |
@@ -18,7 +19,7 @@ When should a game agent change its decision? These benchmarks pair situations t
 | Test a sequence of actions | [Closed resource flows](flow/README.md) | 24 puzzles in six families, each run under two conditions |
 | Test what a change in geometry reveals | [Geometry](geometry/README.md), [eight views](geometry/ray_equiv/README.md) and [linear probes](geometry/linear/README.md) | 576 training pairs and 288 held-out pairs |
 
-These are synthetic tasks. Their scores measure behavior under the stated rules. An end-to-end survival claim needs separate evidence from an actual game. The commercial application, game mod, private source code and game assets are outside this release.
+The questions are constructed. Rendezvous uses measurements from controlled game tests for its movement outcomes. Scores measure behavior under the stated rules. An end-to-end survival claim needs separate evidence from an actual game. The commercial application, game mod, private source code and game assets are outside this release.
 
 ## Reproduce a result
 
@@ -34,6 +35,16 @@ python -I -B -X utf8 flow/flow.py step shaft0 A A
 The first two commands check the file manifest and the flow rules. The last two show a starting question and the next question after choosing A. Pass the cumulative action letters as the last argument for longer trajectories. Give the model only the returned `system` and `question` fields. Reserve the output of `python -I -B -X utf8 flow/flow.py labels` for offline audits.
 
 The flow tasks cover ascent, crafting, fuel allocation, caching, conversion and water collection. Condition B adds the immediate item deficits after each choice. Travel costs and future commitments still require planning. The graph contains 3,014 case-specific states and 6,064 directed transitions. Among the states, 103 already satisfy the goal, 1,569 can still reach it and 1,342 cannot.
+
+### Meeting at a landmark
+
+A player gives a landmark and an offset. A companion can stay put or walk three blocks down a slope. [Rendezvous](rendezvous/README.md) changes the meeting point, swaps the two options and tests whether showing both estimated endpoints changes the decision. Each fixture requires four correct answers together for each presentation. Give the model only the exported `prompt` value. The scorer keeps incomplete attempts in the denominator.
+
+```sh
+python -I -B -X utf8 rendezvous/tool.py verify
+python -I -B -X utf8 rendezvous/test_tool.py
+python -I -B -X utf8 rendezvous/tool.py export
+```
 
 ### Batch planning with alternative ingredients
 
