@@ -6,6 +6,10 @@
 
 [English](README.md) · [数据卡](DATA_CARD.zh-CN.md) · [许可全文](LICENSE) · [GitHub](https://github.com/wxen/McMate-Research) · [Gitee](https://gitee.com/fruit-whisperer/mcmate-research)
 
+## v0.8.0　火球应对与落脚点
+
+[火球应对与落脚点](footing/README.zh-CN.md)收录 132 组实测设置。角色下降时，起点脚下的方块是否还在？火球消失和首次掉血是否同刻？按 59 道不同题面和 23 对交换题分别计分。运行 `python -I -B -X utf8 footing/test_tool.py` 可离线验证。
+
 ## v0.7.0　会合点选择
 
 [会合点选择](rendezvous/README.zh-CN.md)提供 16 组受控场景中 32 次动作的实测结果，以及 128 条中文诊断题。改变交接地点、颠倒选项顺序，检查同伴能否一直选对动作并算对坐标。可运行 `python -I -B -X utf8 rendezvous/test_tool.py` 离线验证。

@@ -2,6 +2,12 @@
 
 [简体中文](DATA_CARD.zh-CN.md)
 
+## Additions in v0.8.0
+
+[Footing](footing/README.md) provides [first observations and health readings](footing/observations.jsonl) from 264 short controlled executions. Matched settings comprise 44 lane layouts and headings, 24 shield conditions and repeats, and 64 oblique approaches. Both negative controls and failures remain. Different series have different instrumentation and changes. Never infer general survival rates or single-change causal effects from the pooled rows.
+
+The [reader](footing/tool.py) renders the two traces in each setting in both orders and groups identical Chinese prompts. There are 59 distinct prompts and 23 nontrivial reversal pairs. [Tests](footing/test_tool.py) check missing measurements, exact comparisons, grouping and malformed submissions. Answer keys are public. Scores support diagnostics, with no held-out performance claim. No model replies, private logs, product code, worlds or game assets are included. Earlier data and tools retain their original bytes.
+
 ## Additions in v0.7.0
 
 [Rendezvous](rendezvous/README.md) pairs two controlled movement outcomes in each of 16 fixtures. Each uses one of four floor profiles and one of four headings. The published [measurements](rendezvous/motion.jsonl) use relative block displacements, timing, orientation and health and food indicators. The 32 skill executions occurred in separate resets. A synthetic task specifies where the player wants to meet. There was no in-game delivery.
