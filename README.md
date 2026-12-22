@@ -8,6 +8,7 @@ When should a game agent change its decision? These benchmarks pair situations t
 
 | Goal | Start here | Unit of evidence |
 | --- | --- | --- |
+| Check an entire route against two threats | [Clearance](clearance/README.md) and [order checks](clearance/score.py) | 512 training and 128 development families, four states each |
 | Distinguish a return, a fall and later damage | [Footing](footing/README.md) and [scorer](footing/tool.py) | 132 matched settings, 59 distinct questions, 23 reversal pairs |
 | Choose a meeting point from measured movements | [Rendezvous](rendezvous/README.md) and [paired scorer](rendezvous/tool.py) | 16 controlled fixtures, 32 actions, 128 diagnostic prompts |
 | Plan batches with substitute ingredients | [Batches](batches/README.md) and [paired scorer](batches/tool.py) | 768 pairs, three representations, four layouts per state |
@@ -36,6 +37,17 @@ python -I -B -X utf8 flow/flow.py step shaft0 A A
 The first two commands check the file manifest and the flow rules. The last two show a starting question and the next question after choosing A. Pass the cumulative action letters as the last argument for longer trajectories. Give the model only the returned `system` and `question` fields. Reserve the output of `python -I -B -X utf8 flow/flow.py labels` for offline audits.
 
 The flow tasks cover ascent, crafting, fuel allocation, caching, conversion and water collection. Condition B adds the immediate item deficits after each choice. Travel costs and future commitments still require planning. The graph contains 3,014 case-specific states and 6,064 directed transitions. Among the states, 103 already satisfy the goal, 1,569 can still reach it and 1,342 cannot.
+
+### Checking the route between its corners
+
+[Clearance](clearance/README.md) keeps the start and two routes fixed while a second threat moves around the start. A route can pass through the threat even when every listed point clears it. On the 512 development states, checking only the nearest threat solves 128 in both orders. Checking just the vertices and destination solves 320. These counts come from rule controls. An independent integer calculation verifies all 2,560 state labels.
+
+```sh
+python -I -B -X utf8 clearance/build.py
+python -I -B -X utf8 clearance/audit.py
+python -I -B -X utf8 -m unittest discover -s clearance -v
+python -I -B -X utf8 clearance/score.py --split dev controls
+```
 
 ### Comparing two responses to a fireball
 

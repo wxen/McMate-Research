@@ -6,6 +6,12 @@
 
 [English](README.md) · [数据卡](DATA_CARD.zh-CN.md) · [许可全文](LICENSE) · [GitHub](https://github.com/wxen/McMate-Research) · [Gitee](https://gitee.com/fruit-whisperer/mcmate-research)
 
+## v0.9.0　两侧威胁下的路线净距
+
+[路线净距](clearance/README.zh-CN.md)固定起点和两条路线，只移动第二个威胁点。即使路线上的每个拐点都满足净距要求，线段内部仍可能穿过威胁。训练集和公开开发集分别有 512 和 128 个题族，每族四个状态。两种独立整数算法核对了全部 2,560 个标签。
+
+开发集 512 个状态中，只看最近威胁的规则在两种顺序下均答对 128 个，检查顶点和终点的规则答对 320 个。这些结果只反映规则对照。[工具](clearance/score.py)可生成中文训练题和独立答卷，保留漏答、无效回答与整族成绩。
+
 ## v0.8.0　火球应对与落脚点
 
 [火球应对与落脚点](footing/README.zh-CN.md)收录 132 组实测设置。角色下降时，起点脚下的方块是否还在？火球消失和首次掉血是否同刻？按 59 道不同题面和 23 对交换题分别计分。运行 `python -I -B -X utf8 footing/test_tool.py` 可离线验证。

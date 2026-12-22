@@ -2,6 +2,14 @@
 
 [简体中文](DATA_CARD.zh-CN.md)
 
+## Additions in v0.9.0
+
+[Clearance](clearance/README.md) supplies 512 [training](clearance/train.jsonl) and 128 [public development](clearance/dev.jsonl) families of constructed routes in a plane. Four mutually exclusive farther threat positions give four labeled states per family. The correct answer is the set of routes with full-segment clearance of at least four units and endpoint clearance of at least 24 units from both threats. Equality passes. Two stationary points and straight segments define the entire problem.
+
+[Construction](clearance/build.py) uses exact integer geometry. [Independent checks](clearance/audit.py) evaluate distance as a quadratic, verify every state and reject duplicate relative route layouts under translations, square symmetries or route swaps. Blocks of four related layouts stay together. Each split is balanced between cases decided at the destination and cases decided along a segment. The second group includes matched layouts with identical endpoints and different intermediate turns. Parameter templates recur across splits. They can reward shortcuts. Keep all four families together in resampling or partitioning.
+
+[The reader](clearance/score.py) renders fixed Simplified Chinese questions in both route orders. Give only the system and question text to a model. The identifier is for joining predictions. Score with missing or invalid responses retained and report the denominators for presentations, states and families. Both files and all answers are public. There are no gameplay recordings, model responses, real player identifiers or claims of a survival improvement. The construction does not represent obstacles, motion of threats or feasibility in a particular game.
+
 ## Additions in v0.8.0
 
 [Footing](footing/README.md) provides [first observations and health readings](footing/observations.jsonl) from 264 short controlled executions. Matched settings comprise 44 lane layouts and headings, 24 shield conditions and repeats, and 64 oblique approaches. Both negative controls and failures remain. Different series have different instrumentation and changes. Never infer general survival rates or single-change causal effects from the pooled rows.
