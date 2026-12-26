@@ -2,6 +2,14 @@
 
 [简体中文](DATA_CARD.zh-CN.md)
 
+## Additions in v0.10.0
+
+[Turnover](turnover/README.md) pairs inventory endpoints with a stated minimum incoming quantity and asks for the smallest feasible incoming and outgoing counts. The [observation table](turnover/observations.csv) has 796 bins derived from 23,522 item-intervals in 927 eligible windows of one closed survival experiment. Only five integer columns remain. The release omits event order, item names, clocks, identities, actions, game assets and provider content. The native log is private. The [independent audit](turnover/audit.py) checks the released bytes and conditional arithmetic.
+
+The two public observation subsets reserve unordered endpoint pairs together. They share a run and can share source windows. Development contains 170 bins, 1,175 occurrences, 267 unique questions with masks and just two ordered families in which the original bins change whether departure is mandatory. An occurrence count is a weight. The per-tick maximum is a hypothetical lower bound that depends on crediting receipts across ticks. The raw sum provides a sensitivity check. Neither identifies what happened to individual items.
+
+The [practice file](turnover/train.jsonl) has 512 separately generated endpoint groups with four bounds each. It excludes every observed endpoint pair in both directions. Use [the tool](turnover/tool.py) to emit Simplified Chinese examples or evaluation packets. Score unique questions once, preserve incomplete responses and report pair and group scores alongside frequency-weighted results. The optional challenge keeps one example per signed change and lower bound absent from both other subsets, including their masks. Its 22 development questions are already part of the ordinary schedule. A correct arithmetic result gives no evidence of successful independent game completion.
+
 ## Additions in v0.9.0
 
 [Clearance](clearance/README.md) supplies 512 [training](clearance/train.jsonl) and 128 [public development](clearance/dev.jsonl) families of constructed routes in a plane. Four mutually exclusive farther threat positions give four labeled states per family. The correct answer is the set of routes with full-segment clearance of at least four units and endpoint clearance of at least 24 units from both threats. Equality passes. Two stationary points and straight segments define the entire problem.

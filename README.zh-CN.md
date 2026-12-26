@@ -6,6 +6,12 @@
 
 [English](README.md) · [数据卡](DATA_CARD.zh-CN.md) · [许可全文](LICENSE) · [GitHub](https://github.com/wxen/McMate-Research) · [Gitee](https://gitee.com/fruit-whisperer/mcmate-research)
 
+## v0.10.0　库存周转
+
+[库存周转](turnover/README.zh-CN.md)检查额外证据能否改变判断。库存增加 5 个，如果已知至少流入 6 个，就能确定至少流出 1 个。开发集上，只看库存净变化的规则按频数能答对 1,175 次中的 1,111 次，但在答案应当改变的 41 组配对里没有一组两题都正确。
+
+[数值表](turnover/observations.csv)汇总自一局生存实验，另有独立生成的 [2,048 道练习题](turnover/train.jsonl)。两者的期初、期末数量组合没有重叠，交换顺序也不重叠。运行 `python -I -B -X utf8 turnover/audit.py` 和 `python -I -B -X utf8 turnover/test_tool.py` 可离线复核。
+
 ## v0.9.0　两侧威胁下的路线净距
 
 [路线净距](clearance/README.zh-CN.md)固定起点和两条路线，只移动第二个威胁点。即使路线上的每个拐点都满足净距要求，线段内部仍可能穿过威胁。训练集和公开开发集分别有 512 和 128 个题族，每族四个状态。两种独立整数算法核对了全部 2,560 个标签。
