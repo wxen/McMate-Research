@@ -6,6 +6,10 @@
 
 [English](README.md) · [数据卡](DATA_CARD.zh-CN.md) · [许可全文](LICENSE) · [GitHub](https://github.com/wxen/McMate-Research) · [Gitee](https://gitee.com/fruit-whisperer/mcmate-research)
 
+## v0.11.0　有限背包中的订单履约
+
+[订单履约](orders/README.zh-CN.md)考察五个背包格里发生的连续收货、拒收、扣减与到期。把堆叠上限增加一个，既可能释放格子，也可能不改变结果。一个简单规则在开发集答对 6,592 / 6,720 题，却没有通过任何一组本应保持答案不变的三联题。训练与开发各自保留配对关系，按整组计分。
+
 ## v0.10.0　库存周转
 
 [库存周转](turnover/README.zh-CN.md)检查额外证据能否改变判断。库存增加 5 个，如果已知至少流入 6 个，就能确定至少流出 1 个。开发集上，只看库存净变化的规则按频数能答对 1,175 次中的 1,111 次，但在答案应当改变的 41 组配对里没有一组两题都正确。

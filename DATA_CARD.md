@@ -2,6 +2,14 @@
 
 [简体中文](DATA_CARD.zh-CN.md)
 
+## Additions in v0.11.0
+
+[Orders](orders/README.md) measures the effect of stack limits, arrivals that cannot be accepted later, compulsory losses and inclusive deadlines. All orders and transactions are synthetic. There are no game observations, model replies, user records or assets in this series. Each question contains its complete rules. The [generator and scorer](orders/orders.py) and [independent simulation tests](orders/test_orders.py) run on a CPU with the Python standard library.
+
+The labeled training CSV contains 7,200 unique questions from 1,440 jobs, including 2,688 positive rows. The development CSV contains 6,720 unique questions from 1,344 jobs. Its 2,688 positives are recoverable through the public generator. Labels are omitted for convenience during evaluation. Parse multiline CSV fields exactly. For model evaluation keep development outside training, deduplicate by exact question and freeze replies before scoring.
+
+Every job contributes five presentations, including a deadline veto. The panels have no shared question text or normalized quantity signatures. They share language, rules and event templates. Families within a panel deliberately overlap. Report eight separate complete-family fractions, the lowest fraction and the rate on constant-answer triplets. An always-negative prediction gets 60% of development rows. A template-based shortcut gets 98.10% but completes none of the 32 constant-answer triplets. A result on this constructed task cannot establish a policy for real play.
+
 ## Additions in v0.10.0
 
 [Turnover](turnover/README.md) pairs inventory endpoints with a stated minimum incoming quantity and asks for the smallest feasible incoming and outgoing counts. The [observation table](turnover/observations.csv) has 796 bins derived from 23,522 item-intervals in 927 eligible windows of one closed survival experiment. Only five integer columns remain. The release omits event order, item names, clocks, identities, actions, game assets and provider content. The native log is private. The [independent audit](turnover/audit.py) checks the released bytes and conditional arithmetic.
